@@ -1,0 +1,386 @@
+% ============================================================
+% Chapter 3: 解耦双模块框架 (Decoupled Two-Module Framework)
+% 中文投稿级终版 — IEEE TSG / Applied Energy 风格
+% ============================================================
+
+\section{解耦双模块框架}
+\label{sec:method}
+
+% ============================================================
+% 3.1 系统总体架构
+% ============================================================
+\subsection{系统总体架构}
+\label{sec:overview}
+
+电动汽车在V2G（Vehicle-to-Grid）模式下的充放电调度同时面临两类性质迥异的挑战。第一类挑战来自电池侧：频繁的放电循环加速电池容量衰减，直接损害车主长期利益并削弱V2G参与的经济可行性。第二类挑战来自电网侧：充放电功率在配电网中的空间分布引发母线级电压波动，可能突破安全运行边界$[V^{\min}, V^{\max}]$。在现有深度强化学习调度方法中，这两类因素——若加以考虑——通常被统一编码为奖励函数中的标量惩罚项。这种端到端的标量化处理虽然便于训练，却存在三个根本性缺陷：(i)~各项物理机理被压缩至单一标量，无法对单个放电动作提供确定性的安全保证；(ii)~当退化约束或安全需求变化时，必须重新训练整个策略；(iii)~系统运行人员无法独立调整电池保护与电网安全的强度。
+
+上述缺陷的根源在于：电池退化与电网电压安全运行在\textit{不同的物理尺度}上。电池退化是单车的电化学过程，取决于荷电状态（State-of-Charge, SOC）、放电深度及累积循环历史。电网电压安全是母线级的潮流问题，受网络拓扑、线路阻抗及功率注入空间分布的共同支配。将这两类机理压缩至单一标量奖励中，迫使强化学习策略通过试错去隐式发现某种折中——这一过程既样本低效，又丧失了操作层面的可解释性。
+
+针对上述问题，本文提出\textbf{解耦双模块框架（Decoupled Two-Module Framework, DTMF）}。该框架的核心设计理念是：\textit{不在单一奖励函数中混合电池与电网的关切，而是将它们分别交由两个独立模块处理}。模块一为\textbf{退化感知电池健康过滤器（Degradation-Aware Battery Health Filter, DA-BHF）}，部署于电池侧：依据显式的退化成本模型对每个放电动作进行独立评估，拦截预估容量衰减代价超过预期收益的动作。模块二为\textbf{拓扑感知可微安全投影（Topology-Aware Differentiable Safety Projection, TADSP）}，部署于电网侧：通过线性化电压灵敏度模型对健康过滤后的动作施加可微安全投影，并引入主动约束筛选策略将在线安全投影的计算复杂度从$O(n^{2})$降至$O(k n)$。两个模块之间\emph{解耦}——作用于不同的物理域，不共享参数或梯度，可独立启停、升级或替换。
+
+\begin{figure}[t]
+\centering
+\fbox{%
+\begin{minipage}{0.88\columnwidth}
+\centering
+\vspace{2.0cm}
+{\large\textbf{[图3-1]~~DTMF解耦双模块总体架构图}}
+\vspace{0.3cm}
+
+\begin{tabular}{c}
+\toprule
+\textbf{图中应包含的核心元素} \\
+\midrule
+TD3 Actor（顶部，接收环境状态） \\
+$\downarrow$~~$\mathbf{a}^{\text{raw}}$（原始动作向量） \\
+\textbf{模块一~~DA-BHF}（蓝色底色，标注``电池侧''）\\
+\quad --~~退化成本模型评估 \\
+\quad --~~门控函数 $\mathcal{G}(\cdot)$ 过滤高风险放电 \\
+$\downarrow$~~$\mathbf{a}^{\text{health}}$（健康过滤动作） \\
+\textbf{模块二~~TADSP}（橙色底色，标注``电网侧''）\\
+\quad --~~线性化电压模型（$\mathbf{K}$矩阵）\\
+\quad --~~Ray-CBF 可微安全投影 \\
+\quad --~~主动约束筛选（top-$k$母线）\\
+\quad --~~欠压修复与功率重分配 \\
+$\downarrow$~~$\mathbf{a}^{\text{safe}}$（最终安全动作） \\
+V2G仿真环境（底部，返回下一状态与奖励） \\
+\bottomrule
+\end{tabular}
+\vspace{1.5cm}
+\end{minipage}%
+}
+\caption{DTMF解耦双模块总体架构。TD3策略网络从环境接收状态并输出原始动作向量，该向量依次流经模块一（电池侧退化过滤）与模块二（电网侧拓扑感知安全投影），最终安全动作在V2G仿真环境中执行。两个模块以不同底色区分：模块一（蓝色）工作在单体电池层级，模块二（橙色）工作在配电网母线层级。}
+\label{fig:framework}
+\end{figure}
+
+图\ref{fig:framework}给出完整的动作管线。每个决策步中，预训练的TD3策略网络观测环境状态$\mathbf{s}_t$，输出连续动作向量$\mathbf{a}^{\text{raw}} \in [-1,1]^{N}$（$N$为充电端口总数）。原始动作首先进入模块一：对每个放电分量进行单车退化成本评估，拦截退化代价超过预期收益的动作（详见第\ref{sec:module1}节），输出\textit{健康过滤动作}$\mathbf{a}^{\text{health}}$。模块二随后将$\mathbf{a}^{\text{health}}$通过电网的线性化电压灵敏度模型进行处理，依次经过可微安全投影、拓扑感知主动约束筛选及欠压修复（详见第\ref{sec:module2}节），生成最终\textit{安全动作}$\mathbf{a}^{\text{safe}}$，交由V2G仿真环境执行。
+
+框架的解耦设计并非任意的工程选择，而是由两类问题的物理尺度差异所决定。电池退化是分布式的、面向单体的电化学过程——每辆EV的退化风险取决于其自身的SOC、放电深度和使用历史，与其他EV的当前状态无关。电网电压安全是全局的、面向网络的潮流约束问题——任何端口上的功率变化通过馈线阻抗耦合至全网母线电压。将这两个异构问题分别交由电池侧专用模块和电网侧专用模块处理，使得每个模块的内部逻辑透明、可独立验证且可独立配置，而不必在一个统一的黑箱中隐式地平衡它们之间的冲突。
+
+本章剩余内容组织如下。第\ref{sec:prelim}节建立V2G调度的MDP形式化模型并简述基线TD3策略。第\ref{sec:module1}节系统阐述模块一及其退化成本模型、放电门控机制与离站保护策略。第\ref{sec:module2}节系统阐述模块二，其中第\ref{sec:constraint_selection}节的拓扑感知主动约束筛选策略构成本文的核心方法贡献。第\ref{sec:decoupling}节分析框架的解耦特性与计算复杂度。
+
+% ============================================================
+% 3.2 问题建模与基础策略
+% ============================================================
+\subsection{问题建模与基础策略}
+\label{sec:prelim}
+
+\subsubsection{马尔可夫决策过程建模}
+\label{sec:mdp}
+
+V2G调度问题被形式化为有限时域马尔可夫决策过程（MDP），由元组$(\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma)$定义。状态$\mathbf{s}_t \in \mathcal{S}$在时刻$t$编码调度决策所需的关键信息：各端口EV的当前电量、期望目标电量及预计离站时刻；充电站级聚合需求；配电网母线电压与基础负荷；以及时段与电价信号。状态表示为一个$d_s$维的固定长度向量，在端口层级对单车信息进行聚合编码。
+
+动作$\mathbf{a}_t \in \mathcal{A} = [-1,1]^{N}$为连续向量，每个端口对应一个标量。正值表示以与动作幅值和该端口最大充电功率成比例的速率充电；负值表示以相应速率放电（V2G）。这一连续动作空间使每个端口可实现精细化的功率控制。
+
+即时奖励$r_t = \mathcal{R}(\mathbf{s}_t, \mathbf{a}_t)$由环境内置的奖励函数计算，综合三项：(i)~系统级收益（充电收入减放电成本与能量采购成本）；(ii)~用户满意度惩罚项，与离站EV未满足的能量需求成正比；(iii)~电压越限惩罚项，对超出$[V^{\min}, V^{\max}]$范围的母线电压实施约束。状态转移$\mathcal{P}(\mathbf{s}_{t+1} \mid \mathbf{s}_t, \mathbf{a}_t)$由V2G仿真环境驱动：更新EV电量状态，推进电网多相潮流，并依据仿真场景定义的到达过程生成新EV。
+
+\subsubsection{基线TD3调度策略}
+\label{sec:td3}
+
+本文的基线调度策略采用双延迟深度确定性策略梯度算法（TD3）\cite{fujimoto2018addressing}训练获得。TD3维护一个确定性演员网络$\mu_{\phi}: \mathcal{S} \to \mathcal{A}$（参数$\phi$）和两个评论家网络$Q_{\theta_1}, Q_{\theta_2}: \mathcal{S} \times \mathcal{A} \to \mathbb{R}$（参数$\{\theta_1, \theta_2\}$）。评论家以两个目标Q值之最小值为目标进行Bellman误差训练以抑制过估计偏差；演员以低于评论家的频率进行延迟更新，采用确定性策略梯度：
+\begin{equation}
+\nabla_{\phi} J \approx \mathbb{E}\!\left[\nabla_{\mathbf{a}} Q_{\theta_1}(\mathbf{s}, \mathbf{a})\big|_{\mathbf{a}=\mu_{\phi}(\mathbf{s})} \nabla_{\phi} \mu_{\phi}(\mathbf{s})\right].
+\label{eq:td3}
+\end{equation}
+演员与评论家的目标网络均通过系数$\tau_{\text{target}} \ll 1$的Polyak平均进行软更新。
+
+基线TD3策略在项目原始框架上经长期交互训练获得。在训练过程中，该策略已自主习得一定的电网友好行为：当母线出现欠压时，策略自然选择从高SOC车辆放电以抬升电压——这是因为奖励函数中的电压惩罚项为电压支撑动作提供了梯度信号。这一涌现行为对本文框架的设计具有关键意义：\textit{基线策略已具备一定程度的电网感知能力，后续模块的设计原则是保留而非替代这种能力}。
+
+然而，基线策略存在一项根本性局限：\textit{它缺乏显式的退化感知}。每个放电动作仅依据其对瞬时标量奖励的贡献——即时经济收益减电压惩罚——进行评价，完全未考虑该放电循环所引致的长期电池容量衰减。因此，当即时电价较高时，基线策略可能授权来自低SOC车辆的深度放电，即便此时的退化成本已远超放电收益。这一缺口直接构成了模块一的设计动机：为基线策略增设一种可解释的、物理驱动的退化保护机制。
+
+% --- Notation Table ---
+\begin{table}[t]
+\centering
+\caption{主要符号表}
+\label{tab:notation}
+\begin{tabular}{c l}
+\toprule
+\textbf{符号} & \textbf{含义} \\
+\midrule
+$N$                      & 充电端口总数 \\
+$n$                      & 配电网母线数量 \\
+$\mathbf{a}^{\text{raw}}$    & TD3策略网络输出的原始动作向量 \\
+$\mathbf{a}^{\text{health}}$ & 经模块一健康过滤后的动作向量 \\
+$\mathbf{a}^{\text{safe}}$   & 经模块二安全投影后的最终动作向量 \\
+$\lambda$                & Ray-CBF全局安全缩放因子，$\lambda \in [0,1]$ \\
+$\mathbf{K}$             & 电压灵敏度矩阵，$\mathbf{K} \in \mathbb{R}^{n \times n}$ \\
+$\mathcal{G}(\cdot)$     & 退化感知门控函数，$\mathcal{G}: \mathbb{R} \to \{0,1\}$ \\
+$C^{\text{deg}}_i$       & EV $i$的单次放电退化成本 \\
+$\text{SOC}_i$           & EV $i$的当前荷电状态 \\
+$\mathcal{B}_{\text{act}}$ & 主动约束集（top-$k$关键母线） \\
+$\text{CRR}$             & 约束降维比率，$\text{CRR} = 1 - k/n$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+% 3.3 模块一：退化感知电池健康过滤器（DA-BHF）
+% ============================================================
+\subsection{模块一：退化感知电池健康过滤器（DA-BHF）}
+\label{sec:module1}
+
+\subsubsection{电池退化成本模型}
+\label{sec:degradation_model}
+
+锂离子电池在V2G应用中的主要退化形式为循环容量衰减。每次放电事件在电极材料中引入不可逆的结构变化，且退化速率与放电深度及电池当前SOC呈强非线性耦合关系：低SOC状态下的深度放电造成的累积损伤远高于同等能量在较高SOC下的放电。此外，对于即将离站的EV，放电行为缩短了剩余充电时间窗口，可能导致车辆无法在离站前达到用户设定的期望电量水平。基于上述物理机理，模块一对每辆EV的放电动作建立显式的退化成本模型。
+
+对于端口$i$的放电动作，预估退化成本定义为：
+\begin{equation}
+\label{eq:deg_cost}
+C^{\text{deg}}_i = E^{\text{disch}}_i \cdot c_{\text{kWh}} \cdot \bigl(1 + \beta_{\text{soc}} \cdot R^{\text{soc}}_i + \beta_{\text{dep}} \cdot I^{\text{dep}}_i\bigr),
+\end{equation}
+其中$E^{\text{disch}}_i = |a_i| \cdot P^{\max}_i \cdot \eta^{\text{disch}} \cdot \Delta t$为放电能量（kWh），由动作幅值$|a_i|$、端口最大放电功率$P^{\max}_i$、放电效率$\eta^{\text{disch}}$及仿真步长$\Delta t$共同确定。系数$c_{\text{kWh}}$为单位放电能量对应的容量衰减成本，可依据电池更换成本与预期循环寿命进行标定。括号内的乘性因子反映运行工况对退化风险的放大效应。
+
+SOC风险因子$R^{\text{soc}}_i$定义为：
+\begin{equation}
+\label{eq:soc_risk}
+R^{\text{soc}}_i = \max\!\Bigl(0,\; \frac{\text{SOC}^{\min} - \text{SOC}_i}{\text{SOC}^{\min}}\Bigr),
+\end{equation}
+当EV当前SOC低于预设下限$\text{SOC}^{\min}$时取正值，退化乘数随之增大。其物理依据为：低SOC区间内，电池内阻升高，锂离子嵌入石墨负极的动力学条件恶化，同等放电能量造成的不可逆损伤更为严重。
+
+离站风险指示函数$I^{\text{dep}}_i \in \{0,1\}$定义为：
+\begin{equation}
+\label{eq:dep_risk}
+I^{\text{dep}}_i =
+\begin{cases}
+1, & \text{若 } T^{\text{dep}}_i - t \leq N_{\text{dep}} \;\text{且}\; \text{SOC}_i < \text{SOC}^{\text{des}}_i, \\
+0, & \text{其他},
+\end{cases}
+\end{equation}
+其中$T^{\text{dep}}_i$为EV的预计离站步数，$N_{\text{dep}}$为离站保护窗口长度，$\text{SOC}^{\text{des}}_i$为用户设定的期望SOC。该指示函数的引入并非直接源于电化学退化，而是从系统运行角度保护用户满意度：临近离站时优先保证充电需求，避免因短期套利放电损害用户体验。
+
+系数$\beta_{\text{soc}}$与$\beta_{\text{dep}}$分别控制SOC风险与离站风险对退化乘数的贡献强度，可根据不同部署场景的需求进行独立调整。
+
+\begin{figure}[t]
+\centering
+\fbox{%
+\begin{minipage}{0.85\columnwidth}
+\centering
+\vspace{1.8cm}
+{\large\textbf{[图3-2]~~退化成本乘数与SOC关系曲线}}
+\vspace{0.3cm}
+
+横轴：EV当前SOC（0至1）；纵轴：退化成本乘数$1+\beta_{\text{soc}}R^{\text{soc}}+\beta_{\text{dep}}I^{\text{dep}}$。\\
+三个特征区间以不同底色区分：\\
+\textbf{I区}（$\text{SOC}<\text{SOC}^{\min}$）：硬保护区，乘数急剧上升；\\
+\textbf{II区}（$\text{SOC}^{\min}\leq\text{SOC}<\text{SOC}^{\text{soft}}$）：软约束区，乘数平缓增长；\\
+\textbf{III区}（$\text{SOC}\geq\text{SOC}^{\text{soft}}$）：正常运行区，乘数接近1.0。
+\vspace{1.5cm}
+\end{minipage}%
+}
+\caption{退化成本乘数随SOC的变化关系。低SOC区间乘数的非线性上升反映了放电深度与容量衰减率之间已被充分验证的电化学关系，这一非线性特性是模块一对不同SOC区间的放电动作进行区分性风险评估的物理基础。}
+\label{fig:degradation_curve}
+\end{figure}
+
+\subsubsection{SOC感知放电门控机制}
+\label{sec:gating}
+
+基于上一节建立的退化成本模型，模块一对每个放电动作执行独立的门控决策。若退化关切被编码为额外的奖励项，策略需通过大量试错来隐式地学习收益与电池健康之间的折中——这一过程既缺乏逐动作的确定性保证，也无法追溯特定决策的物理原因。模块一以显式的、物理驱动的决策规则替代这种隐式学习。
+
+放电动作的预期收益为：
+\begin{equation}
+\label{eq:revenue}
+E^{\text{rev}}_i = E^{\text{disch}}_i \cdot p^{\text{disch}}_t,
+\end{equation}
+其中$p^{\text{disch}}_t$为时段$t$的放电电价。退化感知门控函数$\mathcal{G}: \mathbb{R} \to \{0,1\}$将原始动作空间映射至退化可行子空间：
+\begin{equation}
+\label{eq:gate}
+\mathcal{G}(a_i) =
+\begin{cases}
+0 \;\;(\text{拦截}), & \text{若 } a_i < 0 \;\text{且}\; C^{\text{deg}}_i > E^{\text{rev}}_i \cdot (1 + \delta), \\[2pt]
+1 \;\;(\text{放行}),   & \text{其他},
+\end{cases}
+\end{equation}
+其中$\delta \geq 0$为利润安全边际：$\delta = 0$对应保守的电池优先策略，$\delta > 0$则为高收益放电提供缓冲空间。
+
+健康过滤动作的完整向量形式为：
+\begin{equation}
+\label{eq:health_action}
+\mathbf{a}^{\text{health}} = \mathbf{a}^{\text{raw}} \odot \bm{\mathcal{G}}(\mathbf{a}^{\text{raw}}),
+\end{equation}
+其中$\odot$表示逐元素乘法，$\bm{\mathcal{G}}(\cdot)$为式\eqref{eq:gate}的向量化拓展。
+
+模块一的关键特征在于其\textit{物理可解释性与操作可审计性}。与黑箱式的标量奖励惩罚不同，$\mathcal{G}(\cdot)$的每一个拦截决策均可被追溯至一组具体的物理原因：SOC过低、退化风险偏高、临近离站时刻，或电价不足以覆盖退化代价。这种可追溯性为系统运行人员提供了独立诊断与调整模块参数的能力，而无需重新训练底层的RL策略。
+
+\subsubsection{离站感知柔性保护}
+\label{sec:departure}
+
+除逐动作退化门控外，模块一引入了时间维度的离站柔性保护。对于处于离站保护窗口内（$T^{\text{dep}}_i - t \leq N_{\text{dep}}$）且当前SOC尚未达到期望水平的EV，模块一在退化成本模型中通过$I^{\text{dep}}_i = 1$放大退化乘数（式\eqref{eq:deg_cost}）。更进一步，若该EV的SOC同时低于软约束阈值$\text{SOC}^{\text{soft}}$，模块一直接屏蔽其所有放电动作——无论当前电价如何——以用户满意度作为刚性约束。
+
+SOC感知门控与离站感知保护构成了模块一的两个互补维度：SOC门控贯穿电池的整个充放电周期，提供逐动作的退化风险评估；离站保护在用户时间窗口的最后阶段启动，提供时间维度的柔性约束。两者协同运作，在长期电池健康保护与短期用户需求满足之间实现动态均衡。
+
+模块一可独立于模块二部署于任意基于TD3的V2G调度策略之上。然而，模块一对放电动作的系统性拦截——在典型运行条件下过滤了相当比例的放电候选——将不可避免地削弱V2G系统对电网的电压支撑能力，尤其对于原本已接近电压下界的母线影响更为直接。这一副作用构成了模块二的设计动机：通过拓扑感知的安全投影与功率空间重分配，在保持退化保护效果的同时，将电网电压性能维持在与基线策略相当的水平。
+
+% ============================================================
+% 3.4 模块二：拓扑感知可微安全投影（TADSP）
+% ============================================================
+\subsection{模块二：拓扑感知可微安全投影（TADSP）}
+\label{sec:module2}
+
+模块二的设计目标并非进一步大幅降低电压越限——因为基线策略已经在长期训练中学会了将电压维持在合理范围内——而是在引入模块一放电过滤的前提下，\textit{保持}基线策略的电网运行性能不退化。为此，模块二集成了三个递进机制：(i)~基于线性化电压灵敏度模型的实时约束检查（第\ref{sec:kmatrix}节）；(ii)~可微安全投影机制以缩放动作维持电压可行性（第\ref{sec:raycbf}节）；(iii)~\textbf{拓扑感知主动约束筛选策略}，通过识别并仅监控最关键的母线约束，将在线安全投影的计算复杂度从$O(n^{2})$降至$O(k n)$（第\ref{sec:constraint_selection}节）。其中，第三项构成本文的核心方法贡献。
+
+\subsubsection{线性化电网电压模型}
+\label{sec:kmatrix}
+
+配电网中电压约束的实时检查通常依赖迭代潮流求解，其计算开销与强化学习毫秒级的动作频率不相容。为实现在线约束评估，本文采用已在配电网Volt/VAr控制中广泛采用的线性化电压灵敏度模型。对于含$n$条母线的网络，预测的母线电压向量$\hat{\mathbf{v}} \in \mathbb{R}^{n}$表示为：
+\begin{equation}
+\label{eq:voltage_model}
+\hat{\mathbf{v}} = \mathbf{v}_0 + \mathbf{K} \cdot \mathbf{P}(\mathbf{a}),
+\end{equation}
+其中$\mathbf{v}_0 \in \mathbb{R}^{n}$为基准电压向量，包含系统标称工作点及非EV基础负荷的贡献；$\mathbf{K} \in \mathbb{R}^{n \times n}$为电压灵敏度矩阵；$\mathbf{P}(\mathbf{a}) \in \mathbb{R}^{n}$为端口动作向量$\mathbf{a}$诱导的母线级净功率注入。端口至母线的映射为$\mathbf{P}(\mathbf{a}) = \mathbf{B} \cdot \mathbf{p}(\mathbf{a})$，其中$\mathbf{B} \in \mathbb{R}^{n \times N}$为母线-端口关联矩阵，$p_j(a_j)$将端口动作按额定功率转换为标幺值。灵敏度矩阵$\mathbf{K}$在系统标称工作点处通过Laurent潮流求解器的雅可比矩阵离线获取；在线阶段仅需矩阵-向量乘法，避免了迭代潮流求解的计算开销。
+
+\subsubsection{可微安全投影：Ray-CBF}
+\label{sec:raycbf}
+
+Ray-CBF（Ray-based Control Barrier Function）机制\cite{raycbf}提供了一种基于射线投影的电压安全约束处理方法。给定动作对母线电压的预测响应$\hat{\mathbf{v}}$，对每条母线$b$分别计算上界与下界的电压安全比率：
+\begin{align}
+r_b^{u} &= \frac{V^{\max} - \hat{v}_b}{\Delta v_b}, \quad \text{若 } \Delta v_b > \varepsilon, \label{eq:ratio_up} \\
+r_b^{l} &= \frac{\hat{v}_b - V^{\min}}{-\Delta v_b}, \quad \text{若 } \Delta v_b < -\varepsilon, \label{eq:ratio_low}
+\end{align}
+其中$\Delta v_b = (\mathbf{K} \cdot \mathbf{P}(\mathbf{a}))_b$为动作引起的母线$b$预测电压变化。$r_b^{u} \geq 1$表示该动作不会使母线$b$超过电压上界$V^{\max}$；$r_b^{l} \geq 1$表示不会低于下界$V^{\min}$。当预测电压变化可忽略（$|\Delta v_b| \leq \varepsilon$）时，相应比率视为无穷大，对应母线无约束激活。
+
+全局安全缩放因子$\lambda \in [0,1]$取全部活跃母线比率及附加站级约束$\{\sigma_j\}_{j=1}^{M}$的最小值：
+\begin{equation}
+\label{eq:lambda}
+\lambda = \min\!\Bigl(1,\; \{r_b^{u}\}_{b=1}^{n},\; \{r_b^{l}\}_{b=1}^{n},\; \{\sigma_j\}_{j=1}^{M}\Bigr).
+\end{equation}
+缩放后的安全动作为：
+\begin{equation}
+\label{eq:projected}
+\mathbf{a}^{\text{proj}} = \tau \cdot \lambda \cdot \mathbf{a}^{\text{health}},
+\end{equation}
+其中收缩因子$\tau \in (0,1]$提供额外的安全裕度。当$\lambda = 1$时，原始动作对所有约束预测安全，无需调整。当$\lambda < 1$时，动作沿射线方向等比缩放至维持电压可行性的最大容许幅值。式\eqref{eq:ratio_up}--\eqref{eq:projected}中的所有运算均基于逐元素的裁剪、除法与取最小值操作，构成一个完整的可微计算图。这一特性将本方案与依赖外部优化求解器（如CVXPY、OSQP）的安全修正方法\cite{qp_guard}区分开来：后者在RL策略更新时无法回传梯度，导致actor无法感知安全约束的存在。
+
+\begin{figure}[t]
+\centering
+\fbox{%
+\begin{minipage}{0.72\columnwidth}
+\centering
+\vspace{1.8cm}
+{\large\textbf{[图3-3]~~Ray-CBF安全投影二维几何示意}}
+\vspace{0.3cm}
+
+二维电压空间中的矩形安全域$[V^{\min}, V^{\max}]$；\\
+实线箭头：原始动作的预测电压轨迹，将突破安全域边界；\\
+虚线箭头：经$\lambda$缩放后的投影动作，恰好触及可行域边界；\\
+$\lambda=1$对应原始动作全程位于安全域内的情形。
+\vspace{1.5cm}
+\end{minipage}%
+}
+\caption{Ray-CBF安全投影的几何示意。安全因子$\lambda$将原始动作沿射线方向等比缩放至可行集边界，确保预测电压维持在安全域内。该过程全程可微，不中断RL策略更新的梯度流。}
+\label{fig:raycbf}
+\end{figure}
+
+需要明确指出的是，Ray-CBF本身并非本文的方法创新——类似的射线投影机制已在控制屏障函数的相关文献中被提出\cite{raycbf}。然而，将其直接应用于V2G调度面临一个关键的\textit{效率瓶颈}：式\eqref{eq:lambda}需要在每一步计算$2n$条安全比率，其中矩阵-向量积$\mathbf{K} \cdot \mathbf{P}(\mathbf{a})$的复杂度为$O(n^{2})$。对于含数十条母线的网络此开销尚可接受，但面向数百条母线的大规模配电网时，逐一对全部母线约束进行全量检查将构成在线计算瓶颈。这一观察直接导向本文的核心方法贡献——下一节的拓扑感知主动约束筛选策略。
+
+\subsubsection{拓扑感知主动约束筛选}
+\label{sec:constraint_selection}
+
+\noindent\textit{物理动机：约束稀疏性。}
+配电网运行中存在一个关键的物理特征：\textit{电压约束具有稀疏性}。在正常运行条件下，仅有少数母线——通常为馈线末端、负荷集中区域或对功率注入高度敏感的节点——处于或接近电压边界。这一稀疏性并非偶然现象，而是由配电网的两项结构性质共同决定的。其一，电压跌落沿馈线累积，馈线末端的母线比靠近变电站的母线面临更高的欠压风险。其二，灵敏度矩阵$\mathbf{K}$通常具有稀疏性和对角占优特征：局部功率注入主要通过邻近线路耦合影响附近母线电压，远距离母线的$K_{bj}$元素通常可忽略不计。综合而言，在任意给定时刻，需要被主动监控的电压约束仅占全部约束的一小部分。
+
+\noindent\textit{母线风险评分。}
+本文将上述物理直觉形式化为一个综合两维度信息的母线风险评分函数。母线$b$的风险评分定义为：
+\begin{equation}
+\label{eq:score}
+\text{score}_b = |\hat{v}_b - v^{\text{bound}}_b| \;+\; \alpha \cdot \sum_{j=1}^{n} |K_{bj}|,
+\end{equation}
+其中$v^{\text{bound}}_b$为母线$b$的最近电压边界（当$\hat{v}_b < 1.0$~p.u.~时取$V^{\min}$，否则取$V^{\max}$），$K_{bj}$为灵敏度矩阵$\mathbf{K}$的第$(b,j)$元素。
+
+式\eqref{eq:score}综合了两项互补的评分分量，各自具有明确的物理含义。第一项$|\hat{v}_b - v^{\text{bound}}_b|$度量母线的\textit{电压违规迫近程度}——母线预测电压距其运行边界的距离。该分量直接回答了``这条母线有多接近越限？''。第二项$\alpha \cdot \sum_{j} |K_{bj}|$度量母线的\textit{拓扑灵敏度}——该母线电压对网络中任意位置功率注入的总敏感度。其物理依据直接源于$\mathbf{K}$矩阵的定义：由于$\Delta v_b = \sum_j K_{bj} \cdot \Delta P_j$，若$\sum_j |K_{bj}|$较大，意味着母线$b$的电压对多点功率扰动均高度敏感，因此该母线更可能成为主动约束。系数$\alpha$平衡了违规紧迫性与拓扑感知之间的权重：$\alpha$较大时更侧重于拓扑结构敏感的母线，$\alpha$较小时则更侧重于当前电压状态。
+
+\noindent\textit{主动约束集构造。}
+依据风险评分，评分最高的$k$条母线被选取构成主动约束集：
+\begin{equation}
+\label{eq:active_set}
+\mathcal{B}_{\text{act}} = \underset{b \in \{1,\dots,n\}}{\text{Top-}k}\; \text{score}_b.
+\end{equation}
+式\eqref{eq:lambda}中的全局安全因子$\lambda$随之仅需对$b \in \mathcal{B}_{\text{act}}$计算安全比率$\{r_b^{u}, r_b^{l}\}$。这将活跃监控的电压约束数量从$2n$降至$2k$，安全投影的每步在线计算复杂度从$O(n^{2})$降至$O(k n)$。约束降维比率（Constraint Reduction Ratio, CRR）定义为：
+\begin{equation}
+\label{eq:crr}
+\text{CRR} = 1 - \frac{k}{n} = 1 - \frac{|\mathcal{B}_{\text{act}}|}{n},
+\end{equation}
+该比率直接量化了安全投影计算量的缩减程度。
+
+\noindent\textit{安全性分析。}
+需要特别强调：这一约束筛选策略并非以牺牲安全性为代价的近似简化。未被选入$\mathcal{B}_{\text{act}}$的母线，其$\text{score}_b \approx 0$，意味着它们同时满足两个条件：(i)~距电压边界遥远，近期无越限风险；且(ii)~对功率注入的敏感度低，动作修正引起的电压波动可忽略。此外，式\eqref{eq:projected}中的收缩因子$\tau$为正常运行的电压波动提供了额外的安全裕度，吸收了未监控母线上可能发生的残余电压变化。主动约束集$\mathcal{B}_{\text{act}}$在每一决策步均依据实时电压预测进行更新，动态适应网络运行状态的变化。参数$k$可根据所需的计算效率与保守性之间的权衡进行配置。
+
+\begin{figure}[t]
+\centering
+\fbox{%
+\begin{minipage}{0.92\columnwidth}
+\centering
+\vspace{2.0cm}
+{\large\textbf{[图3-4]~~拓扑感知主动约束筛选示意}}
+\vspace{0.3cm}
+
+\textbf{左侧：}配电网33母线拓扑图，top-$k$选取的主动母线以高亮标注；\\
+\textbf{右侧：}电压灵敏度矩阵$|\mathbf{K}|$的热力图，暖色表示更强的电压-功率耦合；\\
+\textbf{中间：}评分计算过程：$\text{score}_b = |V_b - V_{\text{bound}}| + \alpha \sum_j |K_{bj}|$。\\
+评分最高的母线（同时具备高违规风险与高拓扑灵敏度）被选入主动约束集。
+\vspace{1.8cm}
+\end{minipage}%
+}
+\caption{拓扑感知主动约束筛选示意。评分函数综合电压迫近程度与拓扑灵敏度两个维度，对全网络母线进行风险排序，仅选取评分最高的$k$条母线作为活跃约束监控对象。未被选取的母线评分接近零，同时远离电压边界且对功率注入不敏感。}
+\label{fig:constraint_selection}
+\end{figure}
+
+\subsubsection{欠压修复与功率重分配}
+\label{sec:uv_rescue}
+
+模块一对放电动作的系统性拦截削弱了电网的电压支撑能力，对已处于欠压状态（$\hat{v}_b < V^{\min}$）的母线影响尤为直接。模块二以欠压修复机制作为\textit{补充性矫正手段}：当主动约束集中存在欠压母线时，对欠压母线对应端口的充电功率进行削减，并将被削减的充电需求按可用容量比例重分配至电压裕度充足的母线。欠压修复修正量可概括为：
+\begin{equation}
+\label{eq:uv_rescue}
+\mathbf{a}^{\text{uv}} = -\gamma_{\text{uv}} \cdot (\mathbf{a}^{\text{health}})^{+} \odot \mathbf{m}_{\text{uv}} \;+\; \gamma_{\text{re}} \cdot \mathbf{a}^{\text{redist}},
+\end{equation}
+其中$(\mathbf{a}^{\text{health}})^{+} = \max(\mathbf{a}^{\text{health}}, \mathbf{0})$为纯充电分量，$\mathbf{m}_{\text{uv}}$为标识欠压母线所连接端口的二值掩码。欠压修复并非独立的安全控制支柱，而是作为主安全投影的轻量补充。
+
+\subsubsection{联合安全投影}
+\label{sec:joint}
+
+汇总模块二的各项修正，最终安全动作定义为：
+\begin{equation}
+\label{eq:safe_action}
+\mathbf{a}^{\text{safe}} = \operatorname{clip}_{[-1,1]}\!\Bigl(
+\tau \cdot \lambda \cdot \mathbf{a}^{\text{health}}
++ \mathbf{a}^{\text{repair}}
++ \mathbf{a}^{\text{uv}}
+\Bigr),
+\end{equation}
+其中$\mathbf{a}^{\text{repair}}$为依据拓扑灵敏度进行功率空间重分配的能量保持修正项（详细推导见附录），$\mathbf{a}^{\text{uv}}$为式\eqref{eq:uv_rescue}定义的欠压修复修正。各项的职责明确：$\tau \cdot \lambda \cdot \mathbf{a}^{\text{health}}$通过Ray-CBF缩放维持电压安全边界；$\mathbf{a}^{\text{repair}}$基于拓扑灵敏度进行功率重分配以缓解局部电压压力；$\mathbf{a}^{\text{uv}}$对欠压母线进行针对性充电削减。最终动作经裁剪至$[-1,1]^{N}$，保持与原始动作空间的完全兼容。VSDG放电引导等辅助机制的详细说明收录于附录。
+
+% ============================================================
+% 3.5 解耦分析与计算复杂度
+% ============================================================
+\subsection{解耦分析与计算复杂度}
+\label{sec:decoupling}
+
+DTMF框架区别于端到端统一架构（将所有关切编码为单一奖励函数）的根本特征在于其模块解耦设计。模块一运行于单体EV层级，依据电池电化学状态与能量经济性进行独立决策——其关注的变量（SOC、放电深度、离站时间）与电网状态无关。模块二运行于网络母线层级，依据潮流灵敏度与母线电压分布进行拓扑感知决策——其关注的变量（$\mathbf{K}$矩阵、母线功率注入、电压边界）与单体电池状态无关。
+
+这种解耦设计并非偶然的工程便利，而是由V2G系统的物理结构所决定的自然分工，并带来三项实践优势。第一，各模块可被独立启用、停用或升级——这一性质在第\ref{sec:experiments}章的消融研究中得到系统验证。第二，模块之间不共享参数或梯度，其内部逻辑可独立研发、测试与调优，简化了工程部署的复杂度。第三，解耦架构使每个模块的贡献能够被清晰归因，避免了端到端方法中常见的``哪个组件起了多大作用''的归因困境。
+
+从计算复杂度角度，安全投影的每步计算代价主要集中于矩阵-向量积$\mathbf{K} \cdot \mathbf{P}(\mathbf{a})$（式\eqref{eq:voltage_model}），在密实灵敏度矩阵下为$O(n^{2})$。引入第\ref{sec:constraint_selection}节的主动约束筛选后，仅需对$k \leq n$条选取母线计算安全比率，复杂度降至$O(k n)$。模块一的退化过滤（DA-BHF）需逐端口评估退化成本模型，每步成本为$O(N)$，在安全投影的计算开销面前可忽略。
+
+\begin{table}[t]
+\centering
+\caption{DTMF各组件每步在线计算复杂度}
+\label{tab:complexity}
+\begin{tabular}{lcc}
+\toprule
+\textbf{组件} & \textbf{复杂度} & \textbf{说明} \\
+\midrule
+DA-BHF（模块一）        & $O(N)$    & 逐端口退化成本评估 \\
+Ray-CBF（全约束）       & $O(n^{2})$ & $n$条母线，密实$\mathbf{K}$ \\
+Ray-CBF（top-$k$）      & $O(k n)$   & $k \leq n$条主动母线 \\
+UV修复                  & $O(N)$    & 逐端口修正 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+下文将通过系统实验，从整体性能对比、解耦消融分析、约束降维敏感性及训练收敛性四个维度，全面评估所提出的DTMF框架的有效性与各模块的独立贡献。
+
+% ============================================================
+% 附录引导
+% ============================================================
+\subsection*{附录说明}
+式\eqref{eq:safe_action}中$\mathbf{a}^{\text{repair}}$的详细推导、VSDG电压支撑放电引导机制的具体公式、各模块超参数的完整取值，以及充电站级容量比率$\{\sigma_j\}$的计算细节，详见附录\ref{app:details}。

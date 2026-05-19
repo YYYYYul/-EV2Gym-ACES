@@ -1,0 +1,5 @@
+,total_reward,total_reward,total_profits,total_profits,average_user_satisfaction,average_user_satisfaction,battery_degradation,battery_degradation,battery_degradation_cycling,battery_degradation_cycling,voltage_violation_counter,voltage_violation_counter,total_energy_discharged,total_energy_discharged
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+group,,,,,,,,,,,,,,
+baseline,-42160.446401,7477.937086,-2459.383486,79.632292,0.935295,0.018176,0.032138,0.001302,0.024246,0.001179,125.32,7.893018,1720.027718,209.326212
+bh_only,-35472.548736,,-2550.389458,,0.948859,,0.032736,,0.024747,,127.12,,1664.51684,

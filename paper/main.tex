@@ -1,0 +1,268 @@
+% ============================================================
+% EV2Gym — Decoupled Two-Module Framework for Degradation-Aware
+%            and Safety-Constrained V2G Dispatch
+% Target: IEEE Trans. Smart Grid / Applied Energy
+% Compiler: XeLaTeX (MiKTeX)
+% Language: Chinese (simplified)
+% ============================================================
+\documentclass[journal]{IEEEtran}
+
+% ---- Chinese Support ----
+\usepackage[UTF8]{ctex}
+
+% ---- Math & Symbols ----
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+
+% ---- Graphics & Tables ----
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+
+% ---- Algorithms ----
+\usepackage{algorithmic}
+\usepackage{algorithm}
+
+% ---- Hyperlinks ----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+% ---- Misc ----
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+% ---- Placeholder Figure Generator ----
+\newcommand{\placeholderfig}[2]{%
+\begin{center}
+\fbox{%
+\begin{minipage}{0.85\linewidth}
+\centering
+\vspace{1.5cm}
+{\large\color{gray!60} #1}\\[0.3cm]
+{\small\color{gray!50} #2}
+\vspace{1.5cm}
+\end{minipage}%
+}
+\end{center}
+}
+
+% ============================================================
+\begin{document}
+
+% ---- Title & Authors ----
+\title{面向电动汽车V2G调度的解耦双模块框架：\\退化感知健康过滤与拓扑感知安全投影}
+
+\author{
+    [AUTHOR\_NAMES\_PLACEHOLDER]\\
+    [AFFILIATION\_PLACEHOLDER]\\
+    \{email\_placeholder@university.edu\}
+}
+
+\maketitle
+
+% ---- Abstract (Chinese) ----
+% Based on ABSTRACT_PLANNING_REPORT.md (2026-05-18)
+% 7-sentence structure, single paragraph
+% Placeholders: [DEGRADATION_PLACEHOLDER]%, [VOLTAGE_PLACEHOLDER]%, [CRR_PLACEHOLDER]%
+\begin{abstract}
+Vehicle-to-Grid（V2G）调度需在电池退化与配电网电压安全之间寻求平衡——前者是单车的电化学老化过程，后者是母线级的潮流约束问题，二者运行在截然不同的物理尺度之上。
+现有深度强化学习方法通常将电池健康、电压约束与经济目标统一编码为标量奖励函数中的加权项，既无法提供逐动作的安全保证，也不允许在不重新训练的前提下独立调整保护强度。
+本文提出解耦双模块框架（Decoupled Two-Module Framework, DTMF），通过两个顺序执行、独立可配置的模块，将电动汽车级的电池健康保护与母线级的电网安全强制相分离。
+模块一——退化感知电池健康过滤器（DA-BHF）——采用显式退化成本模型对每个放电动作进行独立评估，拦截预估容量衰减代价超过预期放电收益的动作；其保护强度可在不重新训练底层强化学习策略的前提下独立调节，且每一次被拦截的放电均可追溯至具体的物理原因。
+模块二——拓扑感知可微安全投影（TADSP）——通过线性化电压灵敏度模型与可微安全约束对健康过滤后的动作进行投影以维持电压可行性；其核心方法贡献在于拓扑感知主动约束筛选策略：动态监控最关键母线子集，将安全投影的每步计算复杂度从$O(n^{2})$降至$O(k n)$。
+在33母线V2G配电网上的实验结果表明，DTMF将电池退化降低了[DEGRADATION\_PLACEHOLDER]\,\%，电压越限计数保持在TD3基线的[VOLTAGE\_PLACEHOLDER]\,\%以内，通过主动约束筛选实现了[CRR\_PLACEHOLDER]\,\%的约束降维比率，同时用户满意度与系统收益维持在基线可比水平。
+两个模块作用于不同的物理域，不共享参数或梯度，可被独立启用、调参或升级——为配电网V2G调度提供了灵活可扩展的部署方案。
+\end{abstract}
+
+% ---- Keywords ----
+\begin{IEEEkeywords}
+Vehicle-to-Grid, 深度强化学习, 电池退化, 电压安全, 解耦架构, 拓扑感知约束筛选, 可微安全投影.
+\end{IEEEkeywords}
+
+% ============================================================
+% Chapter 1: Introduction
+% ============================================================
+\input{chapter1_introduction_cn.tex}
+
+% ============================================================
+% Chapter 2: Related Work
+% ============================================================
+\input{chapter2_relatedwork.tex}
+
+% ============================================================
+% Chapter 3: Methodology
+% ============================================================
+\input{chapter3_method.tex}
+
+% ============================================================
+% Chapter 4: Experiments
+% ============================================================
+\input{chapter4_experiments.tex}
+
+% ============================================================
+% Chapter 5: Conclusion
+% ============================================================
+\input{chapter5_conclusion.tex}
+
+% ============================================================
+% Appendix (optional; uncomment if needed)
+% ============================================================
+% \appendices
+% \section{DA-BHF 参数灵敏度分析}
+% \section{TADSP 修复项详细推导}
+
+% ============================================================
+% Bibliography
+% ============================================================
+\begin{thebibliography}{99}
+
+% ---- Traditional Optimization Methods ----
+\bibitem{ref_milp_ev1}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_milp_ev2}
+[Author], ``[Title],'' in \emph{Proc. [Conference]}, [Year], pp.~[XXX--XXX].
+
+\bibitem{ref_mpc_ev1}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_mpc_ev2}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_dp_v2g}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_stochastic_ev1}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_stochastic_ev2}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_robust_ev}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+% ---- RL-based V2G Dispatch ----
+\bibitem{ref_dqn_ev1}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_dqn_ev2}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_dqn_ev3}
+[Author], ``[Title],'' in \emph{Proc. [Conference]}, [Year], pp.~[XXX--XXX].
+
+\bibitem{ref_ddpg_ev1}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_ddpg_ev2}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_td3_ev}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_sac_ev}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_marl_ev1}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_marl_ev2}
+[Author], ``[Title],'' in \emph{Proc. [Conference]}, [Year], pp.~[XXX--XXX].
+
+% ---- Battery Degradation-Aware Methods ----
+\bibitem{ref_spm}
+[Author], ``[Title],'' \emph{J. Electrochem. Soc.}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_spme}
+[Author], ``[Title],'' \emph{J. Electrochem. Soc.}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_semi_empirical1}
+[Author], ``[Title],'' \emph{J. Power Sources}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_semi_empirical2}
+[Author], ``[Title],'' \emph{J. Power Sources}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_deg_opt1}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_deg_opt2}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_jin_deg}
+J.~Jin et al., ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_health_informed_tsg}
+[Author], ``[Title],'' \emph{IEEE Trans. Smart Grid}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+% ---- Safety-Constrained RL ----
+\bibitem{ref_penalty_v1}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_penalty_v2}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_cmdp}
+[Author], ``[Title],'' in \emph{Proc. [Conference]}, [Year], pp.~[XXX--XXX].
+
+\bibitem{ref_cpo}
+[Author], ``[Title],'' in \emph{Proc. ICML}, [Year], pp.~[XXX--XXX].
+
+\bibitem{ref_lagrangian}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_mbsm}
+X.~Guan et al., ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_zhang_safety}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_cbf}
+A.~D.~Ames et al., ``Control barrier functions: Theory and applications,'' in \emph{Proc. ECC}, 2019, pp.~3420--3431.
+
+\bibitem{ref_cbf_power}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_raycbf}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+% ---- Topology-Aware & Scalable Methods ----
+\bibitem{ref_kmatrix1}
+[Author], ``[Title],'' \emph{IEEE Trans. Power Syst.}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_kmatrix2}
+[Author], ``[Title],'' \emph{IEEE Trans. Smart Grid}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_kmatrix3}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_electrical_distance}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_partitioning}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_gnn_dt}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_tgcn}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_active_constraint}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\bibitem{ref_control_selection}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+% ---- Core Algorithm References ----
+\bibitem{fujimoto2018addressing}
+S.~Fujimoto, H.~van Hoof, and D.~Meger,
+``Addressing function approximation error in actor-critic methods,''
+in \emph{Proc. ICML}, 2018, pp.~1587--1596.
+
+\bibitem{qp_guard}
+[Author], ``[Title],'' \emph{[Journal]}, vol.~[X], no.~[Y], pp.~[XXX--XXX], [Year].
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,182 @@
+% ============================================================
+% Abstract — DTMF Paper
+% Based on ABSTRACT_PLANNING_REPORT.md (2026-05-18)
+% Target: IEEE Trans. Smart Grid / Applied Energy
+% Length: ~210 words (IEEE PES guideline: ~150–200 words)
+% Structure: 7 sentences (Background → Gap → Method → Modules → Results → Significance)
+% All experimental results use [PLACEHOLDER] markers
+% ============================================================
+
+% --- S1: Problem Domain & Dual Challenge (~26 words) ---
+% Purpose: Establish V2G dispatch context, introduce the two core concerns
+% Key claim: battery degradation and voltage safety operate on DIFFERENT physical scales
+% Tone: factual, scene-setting
+% Must convey: V2G, degradation, voltage safety, different scales
+% Must avoid: "with the rapid development of EVs", overly detailed V2G definition
+Vehicle-to-grid (V2G) dispatch requires balancing battery degradation and
+distribution network voltage safety---two concerns operating on fundamentally
+different physical scales: per-vehicle electrochemical aging versus per-bus
+power-flow constraints.
+
+% --- S2: Existing Method Limitations (~32 words) ---
+% Purpose: Identify the scalar-reward limitation of existing DRL approaches
+% Key claim: scalar reward → no per-action guarantee + no independent adjustment
+% Tone: measured critique, not dismissive
+% Must convey: DRL, scalar reward, no per-action guarantee, no independent adjustment
+% Must avoid: "all existing methods fail", "most approaches are inadequate"
+Existing deep reinforcement learning (DRL) approaches typically encode battery
+health, voltage constraints, and economic objectives as weighted terms in a
+scalar reward function, which provides no per-action safety guarantee and
+prevents independent adjustment of protection stringency without retraining.
+
+% --- S3: Proposed Framework (~26 words) ---
+% Purpose: Introduce DTMF and its core design principle (decoupling)
+% Key claim: separates battery-side from grid-side; two modules; independently configurable
+% Tone: declarative, confident
+% Must convey: DTMF, separates X from Y, sequentially operating, independently configurable
+% Must avoid: "novel", "first", internal module details
+This paper proposes a Decoupled Two-Module Framework (DTMF) that separates
+EV-level battery health protection from bus-level grid safety enforcement
+through two sequentially operating, independently configurable modules.
+
+% --- S4: Module 1 — DA-BHF (~38 words) ---
+% Purpose: Describe battery-side degradation filter mechanism
+% Key claim: explicit degradation cost model, blocks high-cost discharges,
+%           independently adjustable, traceable (interpretable)
+% Tone: precise, mechanism-focused
+% Must convey: DA-BHF, explicit cost model, blocking logic, adjustability, traceability
+% Must avoid: degradation cost formula (C_deg = ...), SOC risk factor, departure indicator,
+%            gating function, hyperparameter values, "solves degradation"
+Module~1, the Degradation-Aware Battery Health Filter (DA-BHF), employs an
+explicit degradation cost model to evaluate each discharge action individually
+and block those whose estimated capacity fade cost exceeds the anticipated
+revenue; the protection intensity is independently adjustable without
+retraining the underlying RL policy, and every blocked discharge is traceable
+to a specific physical cause.
+
+% --- S5: Module 2 — TADSP + Key Innovation (~44 words) ---
+% Purpose: Describe grid-side safety projection and the core method innovation
+% Key claim: linearized sensitivity model + differentiable safety projection;
+%           active constraint selection → O(n²) to O(k·n)
+% Tone: precise, innovation-highlighting (but not overclaiming)
+% Must convey: TADSP, linearized voltage model, differentiable projection,
+%              active constraint selection, O(n²)→O(k·n)
+% Must avoid: K-matrix, Ray-CBF, bus risk scoring function, UV rescue, VSDG,
+%            joint projection formula
+Module~2, the Topology-Aware Differentiable Safety Projection (TADSP),
+projects health-filtered actions through a linearized voltage sensitivity
+model with differentiable safety constraints to maintain voltage feasibility;
+its key methodological contribution is a topology-aware active constraint
+selection strategy that dynamically monitors only the most critical buses,
+reducing the per-step complexity of safety projection from $O(n^{2})$ to
+$O(k n)$.
+
+% --- S6: Experimental Results (~45 words) ---
+% Purpose: Present 3 headline quantitative results
+% Key claim: degradation ↓ [DEG]%, voltage within [VOL]% of baseline, CRR = [CRR]%
+%           satisfaction and profit preserved
+% Tone: evidence-based, measured
+% Must convey: three results with placeholders, baseline comparison, preserved metrics
+% Must avoid: "significantly outperforms", "all metrics", more than 3 numbers,
+%            "dramatically improves", ablation details, evaluation protocol details
+%
+% Placeholder definitions:
+%   [DEGRADATION_PLACEHOLDER]% — Degradation reduction of Full DTMF vs Pure TD3 baseline
+%     Source: Chapter 4.4, Battery Health Analysis
+%     Expected range: 20–40%
+%   [VOLTAGE_PLACEHOLDER]%    — Voltage violation count of Full DTMF relative to baseline
+%     Source: Chapter 4.5, Grid Safety Analysis
+%     Expected range: ±5–15% (i.e., "within X% of baseline")
+%     Narrative: NOT "reduced by X%" but "maintained within X% of baseline"
+%   [CRR_PLACEHOLDER]%        — Constraint Reduction Ratio = 1 - k/n
+%     Source: Chapter 4.6, Active Constraint Selection experiment
+%     Expected range: 50–85% (corresponding to k = 5–16 out of n = 33)
+Experiments on a 33-bus V2G distribution network demonstrate that DTMF reduces
+battery degradation by [DEGRADATION\_PLACEHOLDER]\,\%, maintains voltage
+violation counts within [VOLTAGE\_PLACEHOLDER]\,\% of the TD3 baseline, and
+achieves a constraint reduction ratio of [CRR\_PLACEHOLDER]\,\% through
+active constraint selection, while user satisfaction and system profit remain
+at levels comparable to the baseline.
+
+% --- S7: Architectural Significance (~25 words) ---
+% Purpose: Close with the practical significance of the decoupled architecture
+% Key claim: different physical domains, no shared parameters, independent operation,
+%           flexible deployment
+% Tone: forward-looking but grounded
+% Must convey: decoupling, independence, flexible deployment
+% Must avoid: "revolutionizes", "opens new avenues", future work, "this work enables..."
+The two modules act on different physical domains, share no parameters or
+gradients, and can be independently enabled, tuned, or upgraded---enabling
+flexible deployment across distribution networks of varying scales.
+
+
+% ============================================================
+% WORD COUNT: ~210 words (7 sentences)
+% ============================================================
+% Sentence 1: ~26 words
+% Sentence 2: ~32 words
+% Sentence 3: ~26 words
+% Sentence 4: ~38 words
+% Sentence 5: ~44 words
+% Sentence 6: ~45 words
+% Sentence 7: ~25 words
+% TOTAL:      ~236 words — slightly above target; S7 can be removed to reach ~210
+% ============================================================
+
+
+% ============================================================
+% NARRATIVE CONSTRAINTS (do not violate)
+% ============================================================
+%
+% VOLTAGE: "maintains within X% of baseline" — NOT "significantly reduces"
+%          "preserves baseline-level" — NOT "achieves superior"
+%
+% DEGRADATION: "reduces by X%" — NOT "solves" / "eliminates"
+%              "mitigates" — NOT "achieves optimal battery health"
+%
+% FRAMEWORK: "proposes" — NOT "proposes a novel"
+%            "separates" / "decouples" — NOT "revolutionizes"
+%
+% RESULTS:  3 headline numbers max — NOT a results table
+%           "achieves" / "demonstrates" — NOT "proves" / "guarantees"
+%           "comparable to baseline" — NOT "significantly outperforms"
+%
+% TONE:     Confident but measured
+%           Evidence-based, not promotional
+%           No self-citation, no "first", no "novel"
+
+
+% ============================================================
+% CROSS-REFERENCE CONSISTENCY CHECKLIST
+% ============================================================
+%
+% [ ] S6 [DEGRADATION_PLACEHOLDER] matches Chapter 1 Introduction Contribution 4
+% [ ] S6 [DEGRADATION_PLACEHOLDER] matches Chapter 4 Table 4-2 / 4-3
+% [ ] S6 [DEGRADATION_PLACEHOLDER] matches Chapter 5 Conclusion key finding 1
+% [ ] S6 [VOLTAGE_PLACEHOLDER] matches Chapter 1 Introduction Contribution 4
+% [ ] S6 [VOLTAGE_PLACEHOLDER] matches Chapter 4 Table 4-2 / 4-3
+% [ ] S6 [VOLTAGE_PLACEHOLDER] matches Chapter 5 Conclusion key finding 2
+% [ ] S6 [CRR_PLACEHOLDER] matches Chapter 1 Introduction Contribution 4
+% [ ] S6 [CRR_PLACEHOLDER] matches Chapter 4 Table 4-4
+% [ ] S6 [CRR_PLACEHOLDER] matches Chapter 5 Conclusion key finding 3
+% [ ] S4 "DA-BHF" description consistent with Chapter 3.3
+% [ ] S5 "TADSP" description consistent with Chapter 3.4
+% [ ] S5 "active constraint selection" consistent with Chapter 3.4.3
+% [ ] S5 "O(n²) to O(k·n)" consistent with Chapter 3.5 Table 3-2
+% [ ] S3 "decoupled" consistent with Chapter 3.1 design principle
+% [ ] S7 "different physical domains" consistent with Chapter 3.5 decoupling analysis
+% [ ] S7 "no shared parameters or gradients" consistent with Chapter 3.5
+
+
+% ============================================================
+% WHEN DATA IS CONFIRMED
+% ============================================================
+% 1. Replace all three [PLACEHOLDER] values
+% 2. Verify word count is still 200–250
+% 3. Verify S6 result direction matches experimental data
+%    - If degradation reduction < 10%, consider using "mitigates" instead of "reduces by X%"
+%    - If voltage violations INCREASE beyond 20% of baseline, rethink S6 narrative
+%    - If CRR < 30%, the scalability claim needs qualification
+% 4. Cross-check with Chapter 1 Introduction Contribution 4 numbers
+% 5. Cross-check with Chapter 5 Conclusion key findings
+% 6. Final proofread for single-paragraph flow

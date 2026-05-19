@@ -1,0 +1,12 @@
+Matched experiments by group:
+
+[baseline]
+- eval_150cs_-1tr_v2g_grid_150_300_1_algos_25_exp_2026_03_08_625266 :: td3_base-985440
+- eval_150cs_-1tr_v2g_grid_150_300_1_algos_25_exp_2026_03_15_522784_base_s0 :: td3_base_s0-985440
+- eval_150cs_-1tr_v2g_grid_150_300_1_algos_25_exp_2026_03_17_629386_base_s1 :: td3_base_s1-240891
+- eval_150cs_-1tr_v2g_grid_150_300_1_algos_25_exp_2026_03_19_808402_base_s2 :: td3_base_s2-990298
+- eval_150cs_-1tr_v2g_grid_150_300_1_algos_25_exp_2026_03_22_380902 :: td3_base_s1-240891
+- eval_150cs_-1tr_v2g_grid_150_300_1_algos_25_exp_2026_03_22_983037 :: td3_base_s1-240891
+
+[bh_only]
+- eval_150cs_-1tr_v2g_grid_150_300_1_algos_25_exp_2026_03_23_116677_bh_s0 :: td3_bh_v3b_s0_cont2m
