@@ -396,7 +396,7 @@
   - "dramatically improves"
 关键词: reduces, maintains, achieves, comparable to, constraint reduction
 句式模板:
-  "Experimental results on a 33-bus V2G distribution network demonstrate that DTMF reduces battery degradation by [DEGRADATION_PLACEHOLDER]%, maintains voltage violation counts within [VOLTAGE_PLACEHOLDER]% of the TD3 baseline, and achieves a constraint reduction ratio of [CRR_PLACEHOLDER]% through active constraint selection, while preserving user satisfaction and system profit at comparable levels."
+  "Experimental results on a 34-bus V2G distribution network demonstrate that DTMF reduces battery degradation by [DEGRADATION_PLACEHOLDER]%, maintains voltage violation counts within [VOLTAGE_PLACEHOLDER]% of the TD3 baseline, and achieves a constraint reduction ratio of [CRR_PLACEHOLDER]% through active constraint selection, while preserving user satisfaction and system profit at comparable levels."
 ```
 
 ---
@@ -565,7 +565,7 @@ CRR:
 | 2 | O(n²)→O(k·n)的理论分析是否与实验结果一致？ | 🔴 High | 必须在Chapter 4.6中有runtime实验数据支撑 |
 | 3 | "baseline-preserving"是否意味着M2基本没用？ | 🟡 Medium | 需要说清楚：M2的价值在于M1削弱放电support后**保持**voltage不退化，而非独立降低voltage |
 | 4 | degradation cost model的参数是否可泛化？ | 🟡 Medium | 需要在Chapter 4.8 Discussion中讨论参数敏感性和局限性 |
-| 5 | 33-bus的结论是否可推广到更大网络？ | 🟡 Medium | 需要在Chapter 5 Conclusion的future work中明确指出 |
+| 5 | 34-bus的结论是否可推广到更大网络？ | 🟡 Medium | 需要在Chapter 5 Conclusion的future work中明确指出 |
 
 ## 6.2 容易overclaim的表述
 
@@ -659,7 +659,7 @@ Abstract vs Conclusion:
 │ complexity from O(n²) to O(k·n).                    │
 ├─────────────────────────────────────────────────────┤
 │ SENTENCE 6 (≈38 words)                              │
-│ Experiments on a 33-bus V2G distribution network    │
+│ Experiments on a 34-bus V2G distribution network    │
 │ demonstrate that DTMF reduces battery degradation   │
 │ by [DEGRADATION_PLACEHOLDER]%, maintains voltage    │
 │ violations within [VOLTAGE_PLACEHOLDER]% of the     │
@@ -685,7 +685,7 @@ TOTAL: ≈200–214 words (含S7) / ≈182–196 words (不含S7)
 |--------|---------|---------|
 | [DEGRADATION_PLACEHOLDER]% | Chapter 4.4 消融实验Full DTMF vs Pure TD3的deg reduction | 预计20-40% |
 | [VOLTAGE_PLACEHOLDER]% | Chapter 4.5 Full DTMF volt vs baseline volt的相对差异 | 预计±5-15% |
-| [CRR_PLACEHOLDER]% | Chapter 4.6 最优k值对应的CRR = 1 - k/33 | 预计50-85% (k=5-16) |
+| [CRR_PLACEHOLDER]% | Chapter 4.6 最优k值对应的CRR = 1 - k/34 | 预计50-85% (k=5-16) |
 
 ---
 

@@ -1,0 +1,632 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="405pt" height="335.952pt" viewBox="0 0 405 335.952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-05-25T13:06:21.672528</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.7.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 335.952 
+L 405 335.952 
+L 405 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 93.9132 46.429344 
+L 311.0868 46.429344 
+Q 312.6492 46.429344 312.6492 45.143136 
+L 312.6492 25.528464 
+Q 312.6492 24.242256 311.0868 24.242256 
+L 93.9132 24.242256 
+Q 92.3508 24.242256 92.3508 25.528464 
+L 92.3508 45.143136 
+Q 92.3508 46.429344 93.9132 46.429344 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #f3f4f6; stroke: #767676; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 93.9132 84.37248 
+L 311.0868 84.37248 
+Q 312.6492 84.37248 312.6492 83.086272 
+L 312.6492 62.506944 
+Q 312.6492 61.220736 311.0868 61.220736 
+L 93.9132 61.220736 
+Q 92.3508 61.220736 92.3508 62.506944 
+L 92.3508 83.086272 
+Q 92.3508 84.37248 93.9132 84.37248 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #ffffff; stroke: #767676; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 134.145 80.835408 
+L 155.628 80.835408 
+Q 156.4092 80.835408 156.4092 80.192304 
+L 156.4092 73.11816 
+Q 156.4092 72.475056 155.628 72.475056 
+L 134.145 72.475056 
+Q 133.3638 72.475056 133.3638 73.11816 
+L 133.3638 80.192304 
+Q 133.3638 80.835408 134.145 80.835408 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #f3f4f6; stroke: #767676; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 169.299 80.835408 
+L 190.782 80.835408 
+Q 191.5632 80.835408 191.5632 80.192304 
+L 191.5632 73.11816 
+Q 191.5632 72.475056 190.782 72.475056 
+L 169.299 72.475056 
+Q 168.5178 72.475056 168.5178 73.11816 
+L 168.5178 80.192304 
+Q 168.5178 80.835408 169.299 80.835408 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #f3f4f6; stroke: #767676; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 204.453 80.835408 
+L 225.936 80.835408 
+Q 226.7172 80.835408 226.7172 80.192304 
+L 226.7172 73.11816 
+Q 226.7172 72.475056 225.936 72.475056 
+L 204.453 72.475056 
+Q 203.6718 72.475056 203.6718 73.11816 
+L 203.6718 80.192304 
+Q 203.6718 80.835408 204.453 80.835408 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #f3f4f6; stroke: #767676; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 239.607 80.835408 
+L 261.09 80.835408 
+Q 261.8712 80.835408 261.8712 80.192304 
+L 261.8712 73.11816 
+Q 261.8712 72.475056 261.09 72.475056 
+L 239.607 72.475056 
+Q 238.8258 72.475056 238.8258 73.11816 
+L 238.8258 80.192304 
+Q 238.8258 80.835408 239.607 80.835408 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #f3f4f6; stroke: #767676; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 29.4642 170.226864 
+L 275.9328 170.226864 
+Q 277.4952 170.226864 277.4952 168.940656 
+L 277.4952 96.269904 
+Q 277.4952 94.983696 275.9328 94.983696 
+L 29.4642 94.983696 
+Q 27.9018 94.983696 27.9018 96.269904 
+L 27.9018 168.940656 
+Q 27.9018 170.226864 29.4642 170.226864 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #d6e4f0; stroke: #0f4d92; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 42.7446 148.68288 
+L 149.3784 148.68288 
+Q 150.5502 148.68288 150.5502 147.718224 
+L 150.5502 116.206128 
+Q 150.5502 115.241472 149.3784 115.241472 
+L 42.7446 115.241472 
+Q 41.5728 115.241472 41.5728 116.206128 
+L 41.5728 147.718224 
+Q 41.5728 148.68288 42.7446 148.68288 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #ffffff; stroke: #0f4d92; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 163.8306 148.68288 
+L 262.6524 148.68288 
+Q 263.8242 148.68288 263.8242 147.718224 
+L 263.8242 116.206128 
+Q 263.8242 115.241472 262.6524 115.241472 
+L 163.8306 115.241472 
+Q 162.6588 115.241472 162.6588 116.206128 
+L 162.6588 147.718224 
+Q 162.6588 148.68288 163.8306 148.68288 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #ffffff; stroke: #0f4d92; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 29.4642 261.869184 
+L 275.9328 261.869184 
+Q 277.4952 261.869184 277.4952 260.582976 
+L 277.4952 179.873424 
+Q 277.4952 178.587216 275.9328 178.587216 
+L 29.4642 178.587216 
+Q 27.9018 178.587216 27.9018 179.873424 
+L 27.9018 260.582976 
+Q 27.9018 261.869184 29.4642 261.869184 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #f6cfcb; stroke: #b64342; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 41.9634 236.145024 
+L 148.5972 236.145024 
+Q 149.769 236.145024 149.769 235.180368 
+L 149.769 202.060512 
+Q 149.769 201.095856 148.5972 201.095856 
+L 41.9634 201.095856 
+Q 40.7916 201.095856 40.7916 202.060512 
+L 40.7916 235.180368 
+Q 40.7916 236.145024 41.9634 236.145024 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #ffffff; stroke: #b64342; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 163.8306 236.145024 
+L 262.6524 236.145024 
+Q 263.8242 236.145024 263.8242 235.180368 
+L 263.8242 202.060512 
+Q 263.8242 201.095856 262.6524 201.095856 
+L 163.8306 201.095856 
+Q 162.6588 201.095856 162.6588 202.060512 
+L 162.6588 235.180368 
+Q 162.6588 236.145024 163.8306 236.145024 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #ffffff; stroke: #b64342; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 61.4934 253.508832 
+L 244.2942 253.508832 
+Q 245.466 253.508832 245.466 252.544176 
+L 245.466 242.254512 
+Q 245.466 241.289856 244.2942 241.289856 
+L 61.4934 241.289856 
+Q 60.3216 241.289856 60.3216 242.254512 
+L 60.3216 252.544176 
+Q 60.3216 253.508832 61.4934 253.508832 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #fff7ed; stroke: #d4a853; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 304.056 228.106224 
+L 382.5666 228.106224 
+Q 384.129 228.106224 384.129 226.820016 
+L 384.129 125.209584 
+Q 384.129 123.923376 382.5666 123.923376 
+L 304.056 123.923376 
+Q 302.4936 123.923376 302.4936 125.209584 
+L 302.4936 226.820016 
+Q 302.4936 228.106224 304.056 228.106224 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #fff7ed; stroke: #d4a853; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 50.9472 311.709744 
+L 305.2278 311.709744 
+Q 306.7902 311.709744 306.7902 310.423536 
+L 306.7902 285.34248 
+Q 306.7902 284.056272 305.2278 284.056272 
+L 50.9472 284.056272 
+Q 49.3848 284.056272 49.3848 285.34248 
+L 49.3848 310.423536 
+Q 49.3848 311.709744 50.9472 311.709744 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #ddf3de; stroke: #2e9e44; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 289.6038 176.979456 
+L 289.6038 130.032864 
+" clip-path="url(#p8b7dbad37a)" style="fill: none; stroke-dasharray: 4.2,2.1; stroke-dashoffset: 0; stroke: #767676; stroke-width: 0.7"/>
+   </g>
+   <g id="text_1">
+    <!-- State $s_t$    SOC $\cdot$ Price $\cdot$ Voltage $\cdot$ EV status $\cdot$ Load -->
+    <g style="fill: #272727" transform="translate(113.846 37.434576)">
+     <text>
+      <tspan style="font: 700 7.6px 'Arial'" x="0 5.064972 7.59375 11.817032 14.34581 18.569092 26.927208 29.036995 31.146782 33.256569 35.366356 40.431328 46.33799 51.821953 56.345573 58.45536 63.520332 66.475517 68.585304 72.808586 77.031868 81.555489 83.665276 88.730247 93.368813 95.4786 98.007378 102.230659 106.869225 111.092506 115.616127 117.725914 122.790886 127.855858 129.965645 134.188927 136.717705 140.940987 143.469765 148.10833 152.331612 156.855232 158.965019 163.603584 168.242149 172.465431" y="-0.46875">State     SOC  Price  Voltage  EV status  Load</tspan>
+      <tspan style="font: oblique 7.6px 'DejaVu Sans'" x="20.678879" y="-0.46875">s</tspan>
+      <tspan style="font: oblique 5.32px 'DejaVu Sans'" x="24.635193" y="0.7781250000000002">t</tspan>
+      <tspan style="font: 7.6px 'DejaVu Sans'" x="53.93174 79.141655 113.202293 154.441399" y="-0.46875">⋅⋅⋅⋅</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- TD3 Actor   $\mu_{\phi}: \mathcal{S}\rightarrow\mathcal{A}$ -->
+    <g style="fill: #272727" transform="translate(161.78 70.577984)">
+     <text>
+      <tspan style="font: 700 8px 'Arial'" x="0 4.886719 10.664062 15.113281 17.335938 23.113281 27.5625 30.226562 35.113281 38.226562 40.449219 42.671875" y="-0.25">TD3 Actor   </tspan>
+      <tspan style="font: oblique 8px 'DejaVu Sans'" x="44.894531" y="-0.25">μ</tspan>
+      <tspan style="font: oblique 5.6px 'DejaVu Sans'" x="49.984375" y="1.0625">ϕ</tspan>
+      <tspan style="font: 8px 'DejaVu Sans'" x="55.455859 66.34035" y="-0.25">:→</tspan>
+      <tspan style="font: italic 8px 'STIXNonUnicode'" x="59.709766 74.602069" y="-0.25"></tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_3">
+    <text style="fill: #767676; font: 5.8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="144.8865" y="78.154623" transform="rotate(-0 144.8865 78.154623)">522</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #767676; font: 5.8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="180.0405" y="78.154623" transform="rotate(-0 180.0405 78.154623)">128</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #767676; font: 5.8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="215.1945" y="78.154623" transform="rotate(-0 215.1945 78.154623)">128</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #767676; font: 5.8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="250.3485" y="78.154623" transform="rotate(-0 250.3485 78.154623)">150</text>
+   </g>
+   <g id="text_7">
+    <!-- $\mathbf{a}^{raw}$ -->
+    <g style="fill: #272727" transform="translate(212.265 93.312999)">
+     <text>
+      <tspan style="font: 700 7.2px 'DejaVu Sans'" x="0" y="-0.421875">a</tspan>
+      <tspan style="font: oblique 5.04px 'DejaVu Sans'" x="4.919065 6.987577 10.070692" y="-3.1781249999999996">raw</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_17">
+    <path d="M 28.683 106.559568 
+L 276.714 106.559568 
+L 276.714 95.6268 
+L 28.683 95.6268 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #0f4d92"/>
+   </g>
+   <g id="text_8">
+    <text style="fill: #ffffff; font: 700 8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="152.6985" y="103.126309" transform="rotate(-0 152.6985 103.126309)">Module 1: DA-BHF - Degradation-Aware Battery Health Filter</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #0f4d92; font: 700 6.7px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="96.0615" y="124.692345" transform="rotate(-0 96.0615 124.692345)">Degradation Cost Model</text>
+   </g>
+   <g id="text_10">
+    <!-- $C_i^{deg}=E_i^{disch}c_{kWh}M_i$ -->
+    <g style="fill: #272727" transform="translate(69.187 133.649572)">
+     <text>
+      <tspan style="font: oblique 5.9px 'DejaVu Sans'" x="0 19.701442 34.789889 47.267922" y="-0.7625000000000002">CEcM</tspan>
+      <tspan style="font: oblique 4.13px 'DejaVu Sans'" x="4.113083 4.537822 7.155239 9.692119 23.423351 23.837153 26.454569 27.600187 29.748477 32.015562 38.028582 40.416471 44.493595 52.350305" y="0.8468749999999998 -3.871875 -3.871875 -3.871875 0.8468749999999998 -3.0734375 -3.0734375 -3.0734375 -3.0734375 -3.0734375 0.203125 0.203125 0.203125 0.203125">idegidischkWhi</tspan>
+      <tspan style="font: 5.9px 'DejaVu Sans'" x="13.618108" y="-0.7625000000000002">=</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- $M_i=1+\beta_{soc}R_i^{soc}+\beta_{dep}I_i^{dep}$ -->
+    <g style="fill: #272727" transform="translate(59.2395 140.559216)">
+     <text>
+      <tspan style="font: oblique 5.7px 'DejaVu Sans'" x="0 23.75054 34.234598 52.420735 63.709596" y="-0.9515625000000014">MβRβI</tspan>
+      <tspan style="font: oblique 3.99px 'DejaVu Sans'" x="4.907135 27.380209 29.454425 31.890219 38.186411 38.584718 40.658934 43.094728 56.050404 58.577564 61.026966 65.386964 65.785271 68.312432 70.761834" y="-0.0187500000000016 -0.0187500000000016 -0.0187500000000016 -0.0187500000000016 0.6031249999999986 -3.193750000000001 -3.193750000000001 -3.193750000000001 -0.0187500000000016 -0.0187500000000016 -0.0187500000000016 0.6031249999999986 -3.9703125000000004 -3.9703125000000004 -3.9703125000000004">isocisocdepidep</tspan>
+      <tspan style="font: 5.7px 'DejaVu Sans'" x="7.276785 13.150351 17.876974 46.547169" y="-0.9515625000000014">=1++</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_12">
+    <!-- $R_i^{soc}=\max(0,(\mathrm{SOC}^{min}-\mathrm{SOC}_i)/\mathrm{SOC}^{min})$ -->
+    <g style="fill: #767676" transform="translate(54.3495 146.232256)">
+     <text>
+      <tspan style="font: oblique 4.4px 'DejaVu Sans'" x="0" y="-0.9859375000000004">R</tspan>
+      <tspan style="font: oblique 3.08px 'DejaVu Sans'" x="3.050705 3.358778 4.960021 6.840396 41.427154 44.421049 45.274943 62.083576 75.600731 78.594626 79.44852" y="0.21718749999999964 -2.7062500000000007 -2.7062500000000007 -2.7062500000000007 -2.6703125000000005 -2.6703125000000005 -2.6703125000000005 -0.26406250000000053 -2.6703125000000005 -2.6703125000000005 -2.6703125000000005">isocminimin</tspan>
+      <tspan style="font: 4.4px 'DejaVu Sans'" x="9.505897 14.040159 18.317152 21.007688 23.606047 25.318983 28.112425 30.363468 32.076405 34.863423 38.319325 48.198565 52.732827 55.519845 58.975747 63.057782 64.770719 66.249982 69.037 72.492902 81.516744" y="-0.9859375000000004">=max(0,(SOC−SOC)/SOC)</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_13">
+    <text style="fill: #0f4d92; font: 700 6.7px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="213.2415" y="124.692345" transform="rotate(-0 213.2415 124.692345)">SOC-Aware Gating</text>
+   </g>
+   <g id="text_14">
+    <!-- $C_i^{deg}&gt;E_i^{rev}(1+\delta)$ ? -->
+    <g style="fill: #272727" transform="translate(186.2715 133.610072)">
+     <text>
+      <tspan style="font: oblique 5.8px 'DejaVu Sans'" x="0 19.386666 43.245333" y="-0.8500000000000005">CEδ</tspan>
+      <tspan style="font: oblique 4.06px 'DejaVu Sans'" x="4.047623 4.464159 7.039919 9.536425 23.04934 23.454939 25.123239 27.619744" y="0.7359374999999995 -3.9156250000000004 -3.9156250000000004 -3.9156250000000004 0.7359374999999995 -3.1281250000000003 -3.1281250000000003 -3.1281250000000003">idegirev</tspan>
+      <tspan style="font: 5.8px 'DejaVu Sans'" x="13.400149 30.179739 32.441305 37.258816 46.791949" y="-0.8500000000000005">&gt;(1+)</tspan>
+      <tspan style="font: 5.8px 'Arial'" x="49.053515 50.664065" y="-0.8500000000000005"> ?</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_15">
+    <text style="fill: #0f4d92; font: 700 5.9px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="213.2415" y="139.883888" transform="rotate(-0 213.2415 139.883888)">Block discharge; else pass</text>
+   </g>
+   <g id="text_16">
+    <!-- $\mathbf{a}^{health}=\mathbf{a}^{raw}\odot\mathcal{G}(\mathbf{a}^{raw})$ -->
+    <g style="fill: #767676" transform="translate(187.4415 146.414256)">
+     <text>
+      <tspan style="font: 700 4.8px 'DejaVu Sans'" x="0 19.931721 40.072219" y="-0.6140625000000002">aaa</tspan>
+      <tspan style="font: oblique 3.36px 'DejaVu Sans'" x="3.282891 5.411036 7.476878 9.534516 10.467419 11.783978 23.214612 24.595119 26.652758 43.35511 44.735617 46.793255" y="-2.4515625">healthrawraw</tspan>
+      <tspan style="font: 4.8px 'DejaVu Sans'" x="14.977918 30.464806 38.200789 49.670758" y="-0.6140625000000002">=⊙()</tspan>
+      <tspan style="font: italic 4.8px 'STIXNonUnicode'" x="35.418608" y="-0.6140625000000002"></tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_17">
+    <text style="fill: #0f4d92; font: 5.8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="152.5032" y="163.688814" transform="rotate(-0 152.5032 163.688814)">Per-EV electrochemical scale  |  interpretable  |  independently configurable</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 28.683 190.163088 
+L 276.714 190.163088 
+L 276.714 179.23032 
+L 28.683 179.23032 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #b64342"/>
+   </g>
+   <g id="text_18">
+    <text style="fill: #ffffff; font: 700 7.4px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="152.6985" y="186.611454" transform="rotate(-0 152.6985 186.611454)">Module 2: TADSP - Topology-Aware Diff. Safety Projection</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #b64342; font: 700 6.7px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="95.2803" y="210.225177" transform="rotate(-0 95.2803 210.225177)">K-Matrix + Ray-CBF</text>
+   </g>
+   <g id="text_20">
+    <!-- $\hat{\mathbf{v}}=\mathbf{v}_0+\mathbf{K}\mathbf{P}(\mathbf{a})$ -->
+    <g style="fill: #272727" transform="translate(75.0923 219.140456)">
+     <text>
+      <tspan style="font: 5.6px 'DejaVu Sans'" x="4.177204 4.736115 17.946936 32.158011 38.115027" y="-1.53125 -0.9093749999999998 -0.9093749999999998 -0.9093749999999998 -0.9093749999999998">̂=+()</tspan>
+      <tspan style="font: 700 5.6px 'DejaVu Sans'" x="0 10.512863 23.723685 28.058295 34.340338" y="-0.9093749999999998">vvKPa</tspan>
+      <tspan style="font: 3.92px 'DejaVu Sans'" x="14.212773" y="0.009375000000000355">0</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_21">
+    <!-- $\lambda=\min(1,\{r^u_b\},\{r^l_b\})$ -->
+    <g style="fill: #272727" transform="translate(65.8523 226.333152)">
+     <text>
+      <tspan style="font: oblique 5.6px 'DejaVu Sans'" x="0 32.893326 48.074665" y="-0.8812500000000005">λrr</tspan>
+      <tspan style="font: 5.6px 'DejaVu Sans'" x="4.400162 10.17691 15.6259 17.180023 20.725281 22.907608 26.466522 29.334412 38.088947 41.647861 44.515751 53.013068 56.571982" y="-0.8812500000000005">=min(1,{},{})</tspan>
+      <tspan style="font: oblique 3.92px 'DejaVu Sans'" x="35.1931 35.454142 50.374439 50.635481" y="0.6499999999999995 -3.0796875000000004 0.6499999999999995 -3.0250000000000004">bubl</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_22">
+    <!-- $\mathbf{a}^{proj}=\tau\lambda\mathbf{a}^{health}$ -->
+    <g style="fill: #272727" transform="translate(74.5043 232.840744)">
+     <text>
+      <tspan style="font: 700 5.6px 'DejaVu Sans'" x="0 25.104915" y="-0.8812500000000005">aa</tspan>
+      <tspan style="font: oblique 3.92px 'DejaVu Sans'" x="3.828282 6.313787 7.923629 10.319272 28.933198 31.414878 33.823905 36.223372 37.311259 38.846535" y="-3.0250000000000004">projhealth</tspan>
+      <tspan style="font: 5.6px 'DejaVu Sans'" x="12.650081" y="-0.8812500000000005">=</tspan>
+      <tspan style="font: oblique 5.6px 'DejaVu Sans'" x="18.42683 21.794551" y="-0.8812500000000005">τλ</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_23">
+    <text style="fill: #2e9e44; font: 700 6.7px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="213.2415" y="210.269146" transform="rotate(-0 213.2415 210.269146)">Top-k Selection</text>
+   </g>
+   <g id="text_24">
+    <!-- $score_b=|\hat v_b-v_b^{bound}|$ -->
+    <g style="fill: #272727" transform="translate(185.0265 218.933456)">
+     <text>
+      <tspan style="font: oblique 5.5px 'DejaVu Sans'" x="0 2.865479 5.889404 9.254395 11.515625 26.098535 38.752285" y="-0.9250000000000007">scorevv</tspan>
+      <tspan style="font: oblique 3.85px 'DejaVu Sans'" x="14.899414 29.406191 42.007168 42.253444 44.697292 47.052785 49.492873 51.932961" y="-0.020312500000001066 -0.020312500000001066 0.5828124999999993 -3.0796875000000004 -3.0796875000000004 -3.0796875000000004 -3.0796875000000004 -3.0796875000000004">bbbbound</tspan>
+      <tspan style="font: 5.5px 'DejaVu Sans'" x="18.565576 24.245508 29.063379 33.072354 54.52759" y="-0.9250000000000007 -0.9250000000000007 -1.5500000000000007 -0.9250000000000007 -0.9250000000000007">=|̂−|</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_25">
+    <!-- $+\alpha\,\mathrm{rowSum}(|K_b|)$ -->
+    <g style="fill: #272727" transform="translate(190.334 225.7051)">
+     <text>
+      <tspan style="font: 5.5px 'DejaVu Sans'" x="0 9.126849 11.388079 14.75307 19.251361 22.742572 26.228411 31.586077 33.731829 41.786175 43.639202" y="-0.796875">+rowSum(||)</tspan>
+      <tspan style="font: oblique 5.5px 'DejaVu Sans'" x="4.608398 35.584857" y="-0.796875">αK</tspan>
+      <tspan style="font: oblique 3.85px 'DejaVu Sans'" x="39.191546" y="0.10781249999999964">b</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_26">
+    <!-- $Top$-$k\rightarrow\mathcal{B}_{act}$; $O(n^2)\rightarrow O(kn)$ -->
+    <g style="fill: #2e9e44" transform="translate(180.2665 233.071744)">
+     <text>
+      <tspan style="font: oblique 5px 'DejaVu Sans'" x="0 3.054199 6.113281 10.952148 32.285522 38.171753 52.02466 57.91089 60.806398" y="-0.48281250000000053">TopkOnOkn</tspan>
+      <tspan style="font: 700 5px 'Arial'" x="9.287109 29.231323 30.896362" y="-0.48281250000000053">-; </tspan>
+      <tspan style="font: 5px 'DejaVu Sans'" x="14.821777 36.221069 43.936281 46.861086 55.960207 63.975343" y="-0.48281250000000053">→()→()</tspan>
+      <tspan style="font: italic 5px 'STIXNonUnicode'" x="19.985352" y="-0.48281250000000053"></tspan>
+      <tspan style="font: oblique 3.5px 'DejaVu Sans'" x="23.653198 25.797974 27.72229" y="0.33749999999999947">act</tspan>
+      <tspan style="font: 3.5px 'DejaVu Sans'" x="41.572756" y="-2.3968750000000005">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_27">
+    <!-- UV Rescue: reduce charging and allow moderate discharge on $V&lt;V^{min}$ -->
+    <g style="fill: #b64342" transform="translate(59.8328 249.429344)">
+     <text>
+      <tspan style="font: 5.8px 'Arial'" x="0 4.18631 8.05278 9.66333 13.84964 17.073578 19.972015 22.870453 26.094391 29.318329 30.928879 32.539429 34.469833 37.693771 40.917709 44.141647 47.040085 50.264023 51.874573 54.77301 57.996948 61.220886 63.151291 66.375229 67.663101 70.887039 74.110977 75.721527 78.945465 82.169403 85.393341 87.003891 90.227829 91.515701 92.803574 96.027512 100.213821 101.824371 106.653214 109.877151 113.101089 116.325027 118.255432 121.47937 123.08992 126.313858 127.924408 131.148346 132.436218 135.334656 138.233093 141.457031 144.680969 146.611374 149.835312 153.05925 154.6698 157.893738 161.117676" y="-0.6953125">UV Rescue: reduce charging and allow moderate discharge on </tspan>
+      <tspan style="font: oblique 5.8px 'DejaVu Sans'" x="162.728226 173.809644" y="-0.6953125">VV</tspan>
+      <tspan style="font: 5.8px 'DejaVu Sans'" x="167.823126" y="-0.6953125">&lt;</tspan>
+      <tspan style="font: oblique 4.06px 'DejaVu Sans'" x="178.180773 182.133568 183.260953" y="-2.915625">min</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_28">
+    <text style="fill: #b64342; font: 5.8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="152.5032" y="258.225102" transform="rotate(-0 152.5032 258.225102)">Per-bus power-flow scale  |  baseline-preserving  |  differentiable</text>
+   </g>
+   <g id="text_29">
+    <!-- $\mathbf{a}^{health}$ -->
+    <g style="fill: #272727" transform="translate(162.6588 175.67253)">
+     <text>
+      <tspan style="font: 700 7px 'DejaVu Sans'" x="0" y="-0.6015625">a</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.790625 7.896191 10.91084 13.913525 15.274902 17.196143" y="-3.28125">health</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_30">
+    <!-- $\mathbf{a}^{safe}$ -->
+    <g style="fill: #272727" transform="translate(280.767 214.25877)">
+     <text>
+      <tspan style="font: 700 7px 'DejaVu Sans'" x="0" y="-0.6015625">a</tspan>
+      <tspan style="font: oblique 4.9px 'DejaVu Sans'" x="4.790625 7.343506 10.346191 12.07124" y="-3.28125">safe</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_31">
+    <text style="fill: #272727; font: 700 7.5px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="343.3113" y="136.800285" transform="rotate(-0 343.3113 136.800285)">V2G Environment</text>
+   </g>
+   <g id="text_32">
+    <!-- Execute $\mathbf{a}^{safe}$ -->
+    <g style="fill: #767676" transform="translate(323.8553 151.061984)">
+     <text>
+      <tspan style="font: 6.4px 'Arial'" x="0 4.262497 7.457809 11.011963 14.207275 17.761429 19.536942 23.091095" y="-0.1484375">Execute </tspan>
+      <tspan style="font: 700 6.4px 'DejaVu Sans'" x="24.866608" y="-0.1484375">a</tspan>
+      <tspan style="font: oblique 4.48px 'DejaVu Sans'" x="29.240281 31.570919 34.312205 35.887077" y="-2.5984374999999997">safe</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_33">
+    <!-- Return $r_t$, $s_{t+1}$ -->
+    <g style="fill: #767676" transform="translate(321.9353 163.842564)">
+     <text>
+      <tspan style="font: 6.4px 'Arial'" x="0 4.615097 8.16925 9.944763 13.498917 15.627045 19.181198 25.513091 27.288603" y="-0.421875">Return , </tspan>
+      <tspan style="font: oblique 6.4px 'DejaVu Sans'" x="20.956711 29.064116" y="-0.421875">rs</tspan>
+      <tspan style="font: oblique 4.48px 'DejaVu Sans'" x="23.584106 32.393599" y="0.6281249999999998">tt</tspan>
+      <tspan style="font: 4.48px 'DejaVu Sans'" x="35.019116 39.6389" y="0.6281249999999998">+1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_34">
+    <text style="fill: #0f4d92; font: 5.9px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="320.8518" y="180.720992" transform="rotate(-0 320.8518 180.720992)">Battery degradation</text>
+   </g>
+   <g id="text_35">
+    <text style="fill: #b64342; font: 5.9px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="320.8518" y="190.046" transform="rotate(-0 320.8518 190.046)">Voltage violation</text>
+   </g>
+   <g id="text_36">
+    <text style="fill: #767676; font: 5.9px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="320.8518" y="199.405578" transform="rotate(-0 320.8518 199.405578)">User satisfaction</text>
+   </g>
+   <g id="text_37">
+    <text style="fill: #767676; font: 5.9px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="320.8518" y="208.731969" transform="rotate(-0 320.8518 208.731969)">System profit</text>
+   </g>
+   <g id="text_38">
+    <text style="fill: #767676; font: italic 5.5px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="368.505" y="91.582252" transform="rotate(-0 368.505 91.582252)">feedback</text>
+   </g>
+   <g id="text_39">
+    <text style="fill: #767676; font: italic 6px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="295.4628" y="143.15983" transform="rotate(-0 295.4628 143.15983)">Decoupled</text>
+   </g>
+   <g id="text_40">
+    <text style="fill: #767676; font: 5.5px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="295.4628" y="153.320236" transform="rotate(-0 295.4628 153.320236)">No shared</text>
+   </g>
+   <g id="text_41">
+    <text style="fill: #767676; font: 5.5px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="295.4628" y="161.359036" transform="rotate(-0 295.4628 161.359036)">parameters</text>
+   </g>
+   <g id="text_42">
+    <text style="fill: #767676; font: 5.5px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="295.4628" y="171.6487" transform="rotate(-0 295.4628 171.6487)">No shared</text>
+   </g>
+   <g id="text_43">
+    <text style="fill: #767676; font: 5.5px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="295.4628" y="179.655273" transform="rotate(-0 295.4628 179.655273)">gradients</text>
+   </g>
+   <g id="text_44">
+    <text style="fill: #065f46; font: 700 7px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="178.2828" y="294.549426" transform="rotate(-0 178.2828 294.549426)">Key Methodological Contribution</text>
+   </g>
+   <g id="text_45">
+    <!-- Topology-aware active constraint selection: $O(n^2)\rightarrow O(kn)$,  $CRR=1-k/n$ -->
+    <g style="fill: #272727" transform="translate(61.4298 302.732424)">
+     <text>
+      <tspan style="font: 700 6.6px 'Arial'" x="0 4.027725 8.05545 12.083176 16.110901 17.942856 21.970581 25.998306 29.665436 31.861206 35.528336 40.657166 44.324295 46.89032 50.557449 52.389404 56.056534 59.723663 61.919434 63.751389 67.418518 71.085648 72.917603 76.584732 80.612457 84.640182 88.307312 90.503082 93.069107 96.736237 98.568192 102.595917 104.791687 106.623642 110.290771 113.957901 115.789856 119.456985 123.124115 125.319885 127.15184 131.179565 135.207291 137.403061 183.59828 185.430235 187.26219" y="-0.05000000000000071">Topology-aware active constraint selection: ,  </tspan>
+      <tspan style="font: oblique 6.6px 'DejaVu Sans'" x="139.235016 146.997482 165.265852 173.028318 176.846769 189.094145 193.698179 198.279676 223.244489 229.284467" y="-0.05000000000000071">OnOknCRRkn</tspan>
+      <tspan style="font: 6.6px 'DejaVu Sans'" x="144.425018 154.599302 158.456388 170.455854 181.025816 204.145796 210.955259 216.435026 227.06294" y="-0.05000000000000071">()→()=1−/</tspan>
+      <tspan style="font: 4.62px 'DejaVu Sans'" x="151.482232" y="-2.5765625000000005">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_46">
+    <text style="fill: #767676; font: 5.8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="178.2828" y="308.710578" transform="rotate(-0 178.2828 308.710578)">Only top-k most critical buses monitored per step</text>
+   </g>
+   <g id="patch_19">
+    <path d="M 202.5 47.784164 
+Q 202.5 53.825431 202.5 58.525058 
+" clip-path="url(#p8b7dbad37a)" style="fill: none; stroke: #374151; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 204.7 54.125058 
+L 202.5 58.525058 
+L 200.3 54.125058 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #374151; stroke: #374151; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 157.62725 76.655232 
+Q 162.464358 76.655232 166.518843 76.655232 
+" clip-path="url(#p8b7dbad37a)" style="fill: none; stroke: #374151; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 164.118843 75.455232 
+L 166.518843 76.655232 
+L 164.118843 77.855232 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #374151; stroke: #374151; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 192.78125 76.655232 
+Q 197.618358 76.655232 201.672843 76.655232 
+" clip-path="url(#p8b7dbad37a)" style="fill: none; stroke: #374151; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 199.272843 75.455232 
+L 201.672843 76.655232 
+L 199.272843 77.855232 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #374151; stroke: #374151; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 227.93525 76.655232 
+Q 232.772358 76.655232 236.826843 76.655232 
+" clip-path="url(#p8b7dbad37a)" style="fill: none; stroke: #374151; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 234.426843 75.455232 
+L 236.826843 76.655232 
+L 234.426843 77.855232 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #374151; stroke: #374151; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 202.5 85.730676 
+Q 202.5 89.680911 202.5 92.289505 
+" clip-path="url(#p8b7dbad37a)" style="fill: none; stroke: #374151; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 204.7 87.889505 
+L 202.5 92.289505 
+L 200.3 87.889505 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #374151; stroke: #374151; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 152.5032 171.58561 
+Q 152.5032 174.409449 152.5032 175.891648 
+" clip-path="url(#p8b7dbad37a)" style="fill: none; stroke: #374151; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 154.7032 171.491648 
+L 152.5032 175.891648 
+L 150.3032 171.491648 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #374151; stroke: #374151; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 278.718018 221.03208 
+Q 285.502683 221.03208 290.945707 221.03208 
+" clip-path="url(#p8b7dbad37a)" style="fill: none; stroke: #374151; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 286.545707 218.83208 
+L 290.945707 221.03208 
+L 286.545707 223.23208 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #374151; stroke: #374151; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 296.286913 188.87688 
+Q 298.779418 188.87688 299.930283 188.87688 
+" clip-path="url(#p8b7dbad37a)" style="fill: none; stroke: #374151; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 295.530283 186.67688 
+L 299.930283 188.87688 
+L 295.530283 191.07688 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #374151; stroke: #374151; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 384.077475 222.389653 
+Q 435.487433 90.130662 304.78833 37.219244 
+" clip-path="url(#p8b7dbad37a)" style="fill: none; stroke-dasharray: 4.8,2.4; stroke-dashoffset: 0; stroke: #9ca3af; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 308.041244 40.909576 
+L 304.78833 37.219244 
+L 309.692344 36.831112 
+z
+" clip-path="url(#p8b7dbad37a)" style="fill: #9ca3af; stroke-dasharray: 4.8,2.4; stroke-dashoffset: 0; stroke: #9ca3af; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8b7dbad37a">
+   <rect x="7.2" y="7.2" width="390.6" height="321.552"/>
+  </clipPath>
+ </defs>
+</svg>

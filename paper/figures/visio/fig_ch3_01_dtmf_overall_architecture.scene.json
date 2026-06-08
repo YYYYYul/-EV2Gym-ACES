@@ -1,0 +1,318 @@
+{
+  "version": "0.1",
+  "metadata": {
+    "title": "DTMF Overall Architecture",
+    "created_by": "codex.visiomaster",
+    "style_profile": "clean_white",
+    "fidelity": "semantic_redraw",
+    "notes": [
+      "Editable Visio scene for the paper's overall DTMF architecture.",
+      "The semantic structure mirrors the Python figure: TD3 actor, DA-BHF, TADSP, EV2Gym environment, feedback, and top-k contribution."
+    ],
+    "region_strategy": "module_first",
+    "font_scale": {
+      "frame_title": 12,
+      "body": 9,
+      "small_label": 7,
+      "formula": 8
+    }
+  },
+  "page": {
+    "width": 10.8,
+    "height": 7.35,
+    "units": "in",
+    "origin": "top-left",
+    "background": "#FFFFFF"
+  },
+  "nodes": [
+    {
+      "id": "policy_header",
+      "type": "rounded_process",
+      "x": 1.9,
+      "y": 0.55,
+      "w": 6.9,
+      "h": 0.7,
+      "text": "State s_t  ->  TD3 Actor  mu_phi: S -> A",
+      "style": {
+        "fill": "#F4F6F8",
+        "line": "#D6DAE0",
+        "font_size_pt": 11,
+        "font_role": "ui_sans",
+        "font_family_candidates": ["Arial", "Calibri", "Segoe UI"]
+      }
+    },
+    {
+      "id": "m1_container",
+      "type": "group_container",
+      "x": 0.65,
+      "y": 2.0,
+      "w": 6.5,
+      "h": 1.85,
+      "text": "Module 1: DA-BHF    battery-side health filter",
+      "style": {
+        "fill": "#E6F0F8",
+        "line": "#145A8D",
+        "line_weight_pt": 1.6,
+        "line_dash": "solid",
+        "rounding_in": 0.12,
+        "font_size_pt": 12,
+        "font_color": "#145A8D"
+      }
+    },
+    {
+      "id": "deg_cost",
+      "type": "process_box",
+      "x": 2.2,
+      "y": 2.58,
+      "w": 1.9,
+      "h": 0.65,
+      "text": "Degradation cost\nC_deg = E_disch c_kWh M",
+      "container_id": "m1_container",
+      "style": {
+        "fill": "#FFFFFF",
+        "line": "#145A8D",
+        "font_size_pt": 8.5,
+        "font_role": "ui_sans"
+      }
+    },
+    {
+      "id": "health_gate",
+      "type": "process_box",
+      "x": 4.75,
+      "y": 2.58,
+      "w": 1.85,
+      "h": 0.65,
+      "text": "SOC-aware gate\nblock risky discharge",
+      "container_id": "m1_container",
+      "style": {
+        "fill": "#FFFFFF",
+        "line": "#145A8D",
+        "font_size_pt": 8.5,
+        "font_role": "ui_sans"
+      }
+    },
+    {
+      "id": "m1_tag",
+      "type": "text_block",
+      "x": 2.25,
+      "y": 3.43,
+      "w": 4.1,
+      "h": 0.28,
+      "text": "per-EV electrochemical scale | auditable rule layer",
+      "container_id": "m1_container",
+      "style": {
+        "font_size_pt": 7,
+        "font_color": "#145A8D",
+        "font_role": "ui_sans"
+      }
+    },
+    {
+      "id": "m2_container",
+      "type": "group_container",
+      "x": 0.65,
+      "y": 4.25,
+      "w": 6.5,
+      "h": 1.95,
+      "text": "Module 2: TADSP    grid-side safety projection",
+      "style": {
+        "fill": "#F8E8E6",
+        "line": "#A84743",
+        "line_weight_pt": 1.6,
+        "line_dash": "solid",
+        "rounding_in": 0.12,
+        "font_size_pt": 12,
+        "font_color": "#A84743"
+      }
+    },
+    {
+      "id": "ray_cbf",
+      "type": "process_box",
+      "x": 2.2,
+      "y": 4.84,
+      "w": 1.9,
+      "h": 0.72,
+      "text": "K-matrix + Ray-CBF\nv_hat = v0 + K P(a)",
+      "container_id": "m2_container",
+      "style": {
+        "fill": "#FFFFFF",
+        "line": "#A84743",
+        "font_size_pt": 8.3,
+        "font_role": "ui_sans"
+      }
+    },
+    {
+      "id": "topk",
+      "type": "process_box",
+      "x": 4.75,
+      "y": 4.84,
+      "w": 1.85,
+      "h": 0.72,
+      "text": "Top-k active set\nO(n^2) -> O(k n)",
+      "container_id": "m2_container",
+      "style": {
+        "fill": "#FFFFFF",
+        "line": "#278A4B",
+        "font_size_pt": 8.3,
+        "font_color": "#278A4B",
+        "font_role": "ui_sans"
+      }
+    },
+    {
+      "id": "uv_rescue",
+      "type": "process_box",
+      "x": 2.72,
+      "y": 5.72,
+      "w": 3.35,
+      "h": 0.30,
+      "text": "UV rescue and power redistribution",
+      "container_id": "m2_container",
+      "style": {
+        "fill": "#FFF6E4",
+        "line": "#B7852A",
+        "font_size_pt": 7.5,
+        "font_color": "#A84743",
+        "font_role": "ui_sans"
+      }
+    },
+    {
+      "id": "m2_tag",
+      "type": "text_block",
+      "x": 2.25,
+      "y": 6.08,
+      "w": 4.1,
+      "h": 0.25,
+      "text": "per-bus power-flow scale | differentiable safety layer",
+      "container_id": "m2_container",
+      "style": {
+        "font_size_pt": 7,
+        "font_color": "#A84743",
+        "font_role": "ui_sans"
+      }
+    },
+    {
+      "id": "env",
+      "type": "rounded_process",
+      "x": 8.28,
+      "y": 3.15,
+      "w": 1.9,
+      "h": 2.15,
+      "text": "EV2Gym\nV2G environment\n\nexecute a_safe\nreturn r_t, s_{t+1}\n\ndegradation | voltage\nsatisfaction | profit",
+      "style": {
+        "fill": "#FFF6E4",
+        "line": "#B7852A",
+        "line_weight_pt": 1.2,
+        "font_size_pt": 8.5,
+        "font_role": "ui_sans"
+      }
+    },
+    {
+      "id": "decoupled_note",
+      "type": "dashed_region",
+      "x": 7.35,
+      "y": 2.35,
+      "w": 0.80,
+      "h": 3.35,
+      "text": "decoupled\nno shared\nparameters\n\nno shared\ngradients",
+      "style": {
+        "fill": "none",
+        "line": "#AAB0B8",
+        "line_dash": "dash",
+        "font_size_pt": 6.2,
+        "font_color": "#6B7280",
+        "text_fit": "shrink_to_fit"
+      }
+    },
+    {
+      "id": "contribution",
+      "type": "rounded_process",
+      "x": 1.75,
+      "y": 6.65,
+      "w": 7.2,
+      "h": 0.55,
+      "text": "Key contribution: topology-aware active constraint selection; CRR = 1 - k/n",
+      "style": {
+        "fill": "#E4F3E8",
+        "line": "#278A4B",
+        "line_weight_pt": 1.2,
+        "font_size_pt": 9,
+        "font_color": "#20252B",
+        "font_role": "ui_sans"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "raw_to_m1",
+      "type": "curved_arrow",
+      "from": "policy_header:bottom@0.50",
+      "to": "m1_container:top@0.45",
+      "style": {
+        "line": "#374151",
+        "line_weight_pt": 1.2
+      }
+    },
+    {
+      "id": "deg_to_gate",
+      "type": "lane_arrow",
+      "from": "deg_cost:right",
+      "to": "health_gate:left",
+      "style": {
+        "line": "#145A8D",
+        "route": "horizontal"
+      }
+    },
+    {
+      "id": "m1_to_m2",
+      "type": "lane_arrow",
+      "from": "m1_container:bottom@0.48",
+      "to": "m2_container:top@0.48",
+      "style": {
+        "line": "#374151",
+        "route": "vertical"
+      }
+    },
+    {
+      "id": "ray_to_topk",
+      "type": "lane_arrow",
+      "from": "ray_cbf:right",
+      "to": "topk:left",
+      "style": {
+        "line": "#A84743",
+        "route": "horizontal"
+      }
+    },
+    {
+      "id": "m2_to_env",
+      "type": "arrow_connector",
+      "from": "m2_container:right@0.45",
+      "to": "env:left@0.52",
+      "style": {
+        "line": "#374151",
+        "line_weight_pt": 1.2
+      }
+    },
+    {
+      "id": "env_feedback",
+      "type": "dashed_feedback_path",
+      "from": "env:top@0.80",
+      "to": "policy_header:right@0.50",
+      "style": {
+        "line": "#AAB0B8",
+        "line_dash": "dash",
+        "line_weight_pt": 0.9
+      }
+    },
+    {
+      "id": "topk_to_contribution",
+      "type": "dashed_feedback_path",
+      "from": "topk:bottom@0.50",
+      "to": "contribution:top@0.55",
+      "style": {
+        "line": "#278A4B",
+        "line_dash": "dash",
+        "line_weight_pt": 1.1
+      }
+    }
+  ],
+  "assets": []
+}

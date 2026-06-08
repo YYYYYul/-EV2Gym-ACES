@@ -375,6 +375,15 @@ def parse_eval_args():
                         help='Departure risk coefficient for BH shield.')
     parser.add_argument('--bh_profit_margin', type=float, default=0.0,
                         help='Profit margin threshold for BH shield.')
+    # M2: UV rescue at evaluation time
+    parser.add_argument('--enable_uv_rescue', action='store_true', default=False,
+                        help='Enable under-voltage rescue at evaluation time (M2).')
+    parser.add_argument('--uv_rescue_strength', type=float, default=1.0,
+                        help='UV rescue charge reduction strength.')
+    parser.add_argument('--uv_rescue_clip', type=float, default=0.3,
+                        help='Max discharge allowed for UV rescue per port.')
+    parser.add_argument('--uv_rescue_topk', type=int, default=None,
+                        help='Top-k buses for UV rescue. None=all buses.')
 
     parser.add_argument('--deg_throughput_lambda', type=float, default=0.0,
                         help='Per-step throughput degradation penalty weight.')
@@ -555,6 +564,92 @@ def battery_health_action_shield(env, action, cfg):
     return flat.reshape(original.shape), step_health_cost, blocked_discharge, discharge_candidates
 
 
+def uv_rescue_eval(env, action, uv_cfg):
+    """
+    Lightweight under-voltage rescue for evaluation.
+    On buses with under-voltage: reduce charging, allow moderate discharge.
+    """
+    if not uv_cfg.get('enable_uv_rescue', False):
+        return action
+
+    try:
+        return _uv_rescue_impl(env, action, uv_cfg)
+    except Exception:
+        return action
+
+
+def _uv_rescue_impl(env, action, uv_cfg):
+    vmin = 0.95
+    rescue_strength = uv_cfg.get('uv_rescue_strength', 1.0)
+    rescue_clip = uv_cfg.get('uv_rescue_clip', 0.3)
+
+    original = np.array(action, dtype=np.float64, copy=True)
+    if original.ndim == 0:
+        return action
+    flat = original.reshape(-1)
+
+    # Access current bus voltages: env.node_voltage shape (n_bus, n_steps)
+    try:
+        nv = np.asarray(getattr(env, 'node_voltage', None))
+        if nv is None or nv.ndim != 2:
+            return action
+        cur_step = int(getattr(env, 'current_step', nv.shape[1] - 1))
+        cur_step = min(cur_step, nv.shape[1] - 1)
+        vm_pu = nv[:, cur_step]  # 1-D array, one per bus
+    except Exception:
+        return action
+
+    # Top-k active bus selection
+    topk = uv_cfg.get('uv_rescue_topk', None)
+    active_buses = set(range(len(vm_pu)))
+    if topk is not None and topk > 0 and topk < len(vm_pu):
+        scores = vm_pu - vmin
+        worst_k = np.argsort(scores)[:topk]
+        active_buses = set(int(b) for b in worst_k if scores[b] < 0)
+
+    # Access charging stations
+    cs_list = getattr(env, 'charging_stations', None)
+    if cs_list is None or len(cs_list) == 0:
+        return action
+
+    port_idx = 0
+    for cs in cs_list:
+        try:
+            bus_idx = int(getattr(cs, 'connected_bus', -1))
+        except Exception:
+            bus_idx = -1
+
+        if bus_idx < 0 or bus_idx >= len(vm_pu):
+            ev_list = getattr(cs, 'evs_connected', [])
+            port_idx += len(ev_list) if ev_list else 0
+            continue
+
+        v_bus = float(vm_pu[bus_idx])
+        is_uv = v_bus < vmin and bus_idx in active_buses
+
+        ev_list = getattr(cs, 'evs_connected', [])
+        for ev in ev_list:
+            if port_idx >= len(flat):
+                break
+            if ev is None:
+                port_idx += 1
+                continue
+
+            if is_uv:
+                a = float(flat[port_idx])
+                if a > 0:  # charging → reduce
+                    flat[port_idx] = max(0.0, a * (1.0 - rescue_strength))
+                elif a < 0:  # discharging → preserve or boost for voltage support
+                    soc = float(getattr(ev, 'current_capacity', 0.5))
+                    if soc > 0.30:
+                        # min(a, -clip): keeps strong discharge, boosts weak discharge to at least -clip
+                        flat[port_idx] = min(a, float(-rescue_clip))
+
+            port_idx += 1
+
+    return flat.reshape(original.shape)
+
+
 def apply_degradation_reward_shaping(env, reward, done, stats, cfg):
     """
     Evaluation-time reward shaping for battery degradation, mirroring train.py behavior.
@@ -617,6 +712,14 @@ def evaluator(args):
         'deg_use': str(args.deg_use),
         'battery_kwh': float(args.battery_kwh),
         'battery_eur_per_kwh': float(args.battery_eur_per_kwh),
+    }
+
+    # M2: UV rescue eval config
+    uv_cfg = {
+        'enable_uv_rescue': bool(args.enable_uv_rescue),
+        'uv_rescue_strength': float(args.uv_rescue_strength),
+        'uv_rescue_clip': float(args.uv_rescue_clip),
+        'uv_rescue_topk': args.uv_rescue_topk,
     }
 
     # config_file = "./config_files/v2g_grid_150_300.yaml"
@@ -1042,6 +1145,16 @@ def evaluator(args):
                             else:
                                 action = model.select_action(state,
                                                             return_mapped_action=True)
+                                # Apply trained M2 safety layer (Ray-CBF) at eval time
+                                if hasattr(model, 'safety_layer') and model.safety_layer is not None:
+                                    try:
+                                        state_t = torch.FloatTensor(state.reshape(1, -1)).to(model.device)
+                                        act_t = torch.FloatTensor(np.asarray(action).reshape(1, -1)).to(model.device)
+                                        safe_act_t, _ = model._apply_safety_layer(state_t, act_t)
+                                        if safe_act_t is not None:
+                                            action = safe_act_t.cpu().numpy().flatten()
+                                    except Exception:
+                                        pass
                                 env_action = prepare_env_action(env, action, args)
                                 env_action_arr = np.asarray(env_action, dtype=np.float64)
                                 env_core = get_base_env(env)
@@ -1049,6 +1162,8 @@ def evaluator(args):
                                     env_core, env_action_arr.reshape(-1), bh_cfg
                                 )
                                 env_action = action_shielded.reshape(env_action_arr.shape)
+                                # M2: UV rescue on under-voltage buses
+                                env_action = uv_rescue_eval(env_core, env_action, uv_cfg)
                                 state, reward, done, _, stats = step_with_prepared_action(
                                     env, env_action, args)
                                 reward_scalar = float(np.asarray(reward).reshape(-1)[0])
